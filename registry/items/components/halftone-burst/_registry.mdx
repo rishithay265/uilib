@@ -1,0 +1,33 @@
+---
+name: halftone-burst
+type: registry:ui
+title: "Halftone Burst"
+description: "A sound-effect starburst with an inked spiky outline, a dotted drop shadow and misprinted lettering."
+categories:
+  - halftone
+dependencies:
+  - "cn"
+localRegistryDependencies:
+  - halftone-theme
+files:
+  - path: halftone-burst.tsx
+    type: registry:ui
+    target: "@ui/halftone/burst.tsx"
+---
+
+The burst is drawn with clip paths, so it scales with its box in both directions. It pops in on mount when motion is allowed.
+
+```tsx
+import { HalftoneBurst } from "@/components/ui/halftone/burst";
+
+<HalftoneBurst>Kra-koom!</HalftoneBurst>
+<HalftoneBurst tone="red" points={18} tilt={6} className="w-48">Zzap</HalftoneBurst>
+```
+
+| Prop | Values | Default |
+| --- | --- | --- |
+| `tone` | `yellow` `red` `blue` `paper` | `yellow` |
+| `points` | `8`–`24` | `14` |
+| `tilt` | degrees | `-8` |
+
+Size it with a width class; the aspect ratio is fixed at 5:4.

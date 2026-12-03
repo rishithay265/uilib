@@ -1,0 +1,33 @@
+---
+name: getaway-mission-banner
+type: registry:ui
+title: "Getaway Mission Banner"
+description: "The full-width result card that slides in after a job: kicker, huge condensed title between sunset rules, and the payout."
+categories:
+  - getaway
+dependencies:
+  - "cn"
+localRegistryDependencies:
+  - getaway-theme
+files:
+  - path: getaway-mission-banner.tsx
+    type: registry:ui
+    target: "@ui/getaway/mission-banner.tsx"
+---
+
+Rendered as a `status`, so the result is announced without stealing focus.
+
+```tsx
+import { GetawayMissionBanner } from "@/components/ui/getaway/mission-banner";
+
+<GetawayMissionBanner kicker="The Harbor Job" title="Job complete" reward="+$12,500">
+  Clean exit. No witnesses.
+</GetawayMissionBanner>
+```
+
+| Prop | Values | Default |
+| --- | --- | --- |
+| `status` | `complete` `failed` `new` | `complete` |
+| `title` | `ReactNode` | required |
+| `kicker` | `ReactNode` | none |
+| `reward` | `ReactNode` | none |

@@ -1,0 +1,32 @@
+---
+name: getaway-heat-meter
+type: registry:ui
+title: "Getaway Heat Meter"
+description: "Police attention as a row of slanted siren slats that flash red and blue during a pursuit."
+categories:
+  - getaway
+dependencies:
+  - "cn"
+localRegistryDependencies:
+  - getaway-theme
+files:
+  - path: getaway-heat-meter.tsx
+    type: registry:ui
+    target: "@ui/getaway/heat-meter.tsx"
+---
+
+Exposed as a `meter`, so assistive tech reads "Heat, 3 of 5". The flashing stops under reduced motion and the slats stay lit.
+
+```tsx
+import { GetawayHeatMeter } from "@/components/ui/getaway/heat-meter";
+
+<GetawayHeatMeter level={3} />
+<GetawayHeatMeter level={2} pursuit={false} />
+```
+
+| Prop | Values | Default |
+| --- | --- | --- |
+| `level` | `0`–`max` | required |
+| `max` | `number` | `5` |
+| `label` | `string` | `"Heat"` |
+| `pursuit` | `boolean` | `level > 0` |

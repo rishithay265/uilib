@@ -1,0 +1,31 @@
+---
+name: cathode-console
+type: registry:block
+title: "Cathode Console"
+description: "A ship operations console with instrument readouts, a live terminal that answers commands, a crew roster with lamps, function-key tabs and an event log."
+categories:
+  - cathode
+dependencies:
+  - "cn"
+localRegistryDependencies:
+  - cathode-theme
+  - cathode-alert
+  - cathode-badge
+  - cathode-button
+  - cathode-progress
+  - cathode-readout
+  - cathode-tabs
+  - cathode-terminal
+files:
+  - path: cathode-console.tsx
+    type: registry:block
+    target: "@components/cathode/console.tsx"
+---
+
+A working demo of the Cathode pieces together. The terminal answers `HELP`, `STATUS`, `SEAL` and `CLEAR`, and sealing the airlock updates the readouts, meters and log. Replace the data and handlers with your own.
+
+```tsx
+import { CathodeConsole } from "@/components/cathode/console";
+
+<CathodeConsole vessel="Cargo tug Meridian" />
+```

@@ -1,0 +1,36 @@
+---
+name: getaway-prompt
+type: registry:ui
+title: "Getaway Prompt"
+description: "On-screen guidance: a corner help card with keycaps, and a subtitle-style objective line with highlighted keywords."
+categories:
+  - getaway
+dependencies:
+  - "cn"
+localRegistryDependencies:
+  - getaway-theme
+files:
+  - path: getaway-prompt.tsx
+    type: registry:ui
+    target: "@ui/getaway/prompt.tsx"
+---
+
+```tsx
+import { GetawayKey, GetawayMark, GetawayObjective, GetawayPrompt } from "@/components/ui/getaway/prompt";
+
+<GetawayPrompt>
+  Hold <GetawayKey>E</GetawayKey> to hotwire the car.
+</GetawayPrompt>
+
+<GetawayObjective>
+  Drive <GetawayMark tone="accent-2">Marla</GetawayMark> to the{" "}
+  <GetawayMark tone="gold">harbor warehouse</GetawayMark>.
+</GetawayObjective>
+```
+
+| Export | Notes |
+| --- | --- |
+| `GetawayPrompt` | A `note` card with an accent rule |
+| `GetawayKey` | A `kbd` keycap |
+| `GetawayMark` | `tone`: `accent` `accent-2` `cash` `gold` (default `accent-2`) |
+| `GetawayObjective` | Centred subtitle line with a dark halo for legibility over imagery |

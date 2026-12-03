@@ -1,0 +1,42 @@
+---
+name: getaway-hud
+type: registry:block
+title: "Getaway HUD"
+description: "A full heads-up display: help card, clock, bankroll and heat up top, street radar and objective below, an optional result banner, over a dusk skyline."
+categories:
+  - getaway
+dependencies:
+  - "cn"
+localRegistryDependencies:
+  - getaway-theme
+  - getaway-cash-counter
+  - getaway-heat-meter
+  - getaway-minimap
+  - getaway-prompt
+files:
+  - path: getaway-hud.tsx
+    type: registry:block
+    target: "@components/getaway/hud.tsx"
+---
+
+Each HUD element sits on glass, so it stays legible over any scene. Pass `scene` to put your own image or canvas behind it.
+
+```tsx
+import { GetawayHud } from "@/components/getaway/hud";
+
+<GetawayHud
+  cash={48250}
+  heat={2}
+  prompt={<>Hold <GetawayKey>E</GetawayKey> to load the cargo.</>}
+  objective={<>Take the van to the <GetawayMark tone="gold">warehouse</GetawayMark>.</>}
+  banner={done ? <GetawayMissionBanner title="Job complete" /> : null}
+/>
+```
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `cash`, `heat` | `number` | required |
+| `time` | `string` | `"21:47"` |
+| `health`, `armor` | `0`–`100` | `82`, `35` |
+| `heading`, `blips` | see Minimap | |
+| `prompt`, `objective`, `banner`, `scene` | `ReactNode` | |

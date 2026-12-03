@@ -1,0 +1,32 @@
+---
+name: getaway-cash-counter
+type: registry:ui
+title: "Getaway Cash Counter"
+description: "A bankroll readout in heavy poster numerals with a hard drop shadow that rolls up to each new value and floats the gain above it."
+categories:
+  - getaway
+dependencies:
+  - "cn"
+localRegistryDependencies:
+  - getaway-theme
+files:
+  - path: getaway-cash-counter.tsx
+    type: registry:ui
+    target: "@ui/getaway/cash-counter.tsx"
+---
+
+The rolling number is hidden from assistive tech; a polite live region announces only the settled amount. Under reduced motion the value changes instantly and the floating gain is skipped.
+
+```tsx
+import { GetawayCashCounter } from "@/components/ui/getaway/cash-counter";
+
+<GetawayCashCounter value={cash} />
+```
+
+| Prop | Values | Default |
+| --- | --- | --- |
+| `value` | `number` | required |
+| `currency` | `string` | `"$"` |
+| `duration` | milliseconds | `900` |
+| `locale` | BCP 47 tag | `"en-US"` |
+| `showDelta` | `boolean` | `true` |

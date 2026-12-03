@@ -1,0 +1,39 @@
+---
+name: halftone-hero
+type: registry:block
+title: "Halftone Hero"
+description: "A landing-page hero laid out as a comic cover: masthead, issue box, misprinted splash title, narration caption, speech balloon and starburst."
+categories:
+  - halftone
+dependencies:
+  - "cn"
+localRegistryDependencies:
+  - halftone-theme
+  - halftone-badge
+  - halftone-balloon
+  - halftone-burst
+  - halftone-button
+files:
+  - path: halftone-hero.tsx
+    type: registry:block
+    target: "@components/halftone/hero.tsx"
+---
+
+Every piece of copy is a prop with a sensible default, so it renders on its own and you replace the words.
+
+```tsx
+import { HalftoneHero } from "@/components/halftone/hero";
+
+<HalftoneHero
+  masthead="Inkwell Interfaces"
+  issue="No. 01"
+  title="Ship it with a bang"
+  burst="New!"
+  actions={<HalftoneButton size="lg">Get started</HalftoneButton>}
+/>
+```
+
+| Prop | Type |
+| --- | --- |
+| `masthead`, `issue`, `title`, `caption`, `quote`, `burst` | `ReactNode` |
+| `actions` | `ReactNode`, usually two buttons |

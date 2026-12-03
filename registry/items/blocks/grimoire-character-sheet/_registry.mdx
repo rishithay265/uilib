@@ -1,0 +1,42 @@
+---
+name: grimoire-character-sheet
+type: registry:block
+title: "Grimoire Character Sheet"
+description: "A character sheet bound in vellum: crest, name and level, vitals, attribute lozenges, a tabbed satchel, journal and lore, and a level-up missive."
+categories:
+  - grimoire
+dependencies:
+  - "cn"
+localRegistryDependencies:
+  - grimoire-theme
+  - grimoire-badge
+  - grimoire-button
+  - grimoire-dialog
+  - grimoire-inventory
+  - grimoire-ornament
+  - grimoire-progress
+  - grimoire-quest-log
+  - grimoire-tabs
+files:
+  - path: grimoire-character-sheet.tsx
+    type: registry:block
+    target: "@components/grimoire/character-sheet.tsx"
+---
+
+```tsx
+import { GrimoireCharacterSheet } from "@/components/grimoire/character-sheet";
+
+<GrimoireCharacterSheet
+  name="Wren Ashdown"
+  epithet="Lantern-warden of the Fens"
+  level={7}
+  vitals={{ health: 72, mana: 45, stamina: 88 }}
+  attributes={[{ name: "Might", value: 12 }, { name: "Wit", value: 16 }]}
+  items={items}
+  quests={quests}
+  lore={<p className="grimoire-dropcap">Raised by the lamplighters…</p>}
+  onLevelUp={() => setLevel((level) => level + 1)}
+/>
+```
+
+`items` and `quests` use the `GrimoireItem` and `GrimoireQuest` types from the Inventory and Quest Log components.

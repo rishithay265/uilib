@@ -1,0 +1,35 @@
+---
+name: halftone-panel
+type: registry:ui
+title: "Halftone Panel"
+description: "A comic page layout: a six-column grid of inked panels with gutters, caption boxes and screen-tone fills."
+categories:
+  - halftone
+dependencies:
+  - "cn"
+localRegistryDependencies:
+  - halftone-theme
+files:
+  - path: halftone-panel.tsx
+    type: registry:ui
+    target: "@ui/halftone/panel.tsx"
+---
+
+Panels stack full width on small screens and take their `span` from the `sm` breakpoint.
+
+```tsx
+import { HalftonePanel, HalftonePanelGrid } from "@/components/ui/halftone/panel";
+
+<HalftonePanelGrid>
+  <HalftonePanel span={4} caption="Meanwhile, at the harbour…" tone="dots">…</HalftonePanel>
+  <HalftonePanel span={2} rows={2} tone="night">…</HalftonePanel>
+  <HalftonePanel span={2} tone="speedlines">…</HalftonePanel>
+</HalftonePanelGrid>
+```
+
+| Prop | Values | Default |
+| --- | --- | --- |
+| `span` | `2` `3` `4` `6` | `3` |
+| `rows` | `1` `2` | `1` |
+| `tone` | `paper` `dots` `speedlines` `night` | `paper` |
+| `caption` | `ReactNode` | none |

@@ -1,0 +1,33 @@
+---
+name: halftone-balloon
+type: registry:ui
+title: "Halftone Balloon"
+description: "Lettered word balloons: an ink oval for speech, a cloud for thoughts, a jagged burst for shouting and a dashed oval for whispers."
+categories:
+  - halftone
+dependencies:
+  - "cn"
+localRegistryDependencies:
+  - halftone-theme
+files:
+  - path: halftone-balloon.tsx
+    type: registry:ui
+    target: "@ui/halftone/balloon.tsx"
+---
+
+Text stays live and selectable. Pass `speaker` to have screen readers say who is talking; it is not drawn.
+
+```tsx
+import { HalftoneBalloon } from "@/components/ui/halftone/balloon";
+
+<HalftoneBalloon speaker="Courier">Nobody told me it was ticking!</HalftoneBalloon>
+<HalftoneBalloon variant="shout" tail="top-left">Get down!</HalftoneBalloon>
+```
+
+| Prop | Values | Default |
+| --- | --- | --- |
+| `variant` | `speech` `thought` `shout` `whisper` | `speech` |
+| `tail` | `bottom-left` `bottom-right` `top-left` `top-right` `none` | `bottom-left` |
+| `speaker` | `string` | none |
+
+Leave room for the tail: it hangs about 2.25rem outside the balloon.

@@ -1,0 +1,45 @@
+---
+name: grimoire-inventory
+type: registry:ui
+title: "Grimoire Inventory"
+description: "A satchel of item slots glowing in their rarity colour; hovering, focusing or pressing one opens its item card."
+categories:
+  - grimoire
+dependencies:
+  - "cn"
+  - "@base-ui/react"
+localRegistryDependencies:
+  - grimoire-theme
+files:
+  - path: grimoire-inventory.tsx
+    type: registry:ui
+    target: "@ui/grimoire/inventory.tsx"
+---
+
+Each slot is a real button whose accessible name carries the item, rarity and count. The card is a Base UI popover rather than a tooltip, so it works with touch and keyboard and can hold rich content.
+
+```tsx
+import { GrimoireInventory, type GrimoireItem } from "@/components/ui/grimoire/inventory";
+
+const items: GrimoireItem[] = [
+  {
+    id: "lantern",
+    name: "Lantern of Ashvale",
+    rarity: "epic",
+    kind: "Relic",
+    icon: <LanternIcon />,
+    description: "Burns without oil.",
+    stats: [["Light radius", "12 yd"]],
+  },
+];
+
+<GrimoireInventory items={items} slots={12} label="Satchel" />
+```
+
+| Prop | Values | Default |
+| --- | --- | --- |
+| `items` | `GrimoireItem[]` | required |
+| `slots` | total cells, padded with empty sockets | `items.length` |
+| `label` | accessible name of the grid | `"Inventory"` |
+
+`GrimoireItemSlot` and `GrimoireItemCard` are exported for custom layouts, such as an equipment doll.

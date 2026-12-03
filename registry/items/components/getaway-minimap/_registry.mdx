@@ -1,0 +1,39 @@
+---
+name: getaway-minimap
+type: registry:ui
+title: "Getaway Minimap"
+description: "A street radar: a north-up map disc with a sweeping scan line, the player arrow and coloured blips, over health and armor bars."
+categories:
+  - getaway
+dependencies:
+  - "cn"
+localRegistryDependencies:
+  - getaway-theme
+files:
+  - path: getaway-minimap.tsx
+    type: registry:ui
+    target: "@ui/getaway/minimap.tsx"
+---
+
+The disc is a single labelled image whose name lists the blips; the bars are meters. The sweep stops under reduced motion.
+
+```tsx
+import { GetawayMinimap } from "@/components/ui/getaway/minimap";
+
+<GetawayMinimap
+  heading={35}
+  health={78}
+  armor={40}
+  blips={[{ x: 76, y: 22, kind: "objective", label: "Drop-off" }]}
+/>
+```
+
+| Prop | Values | Default |
+| --- | --- | --- |
+| `blips` | `{ x, y, kind, label }[]`, with `x` and `y` from 0 to 100 | `[]` |
+| `kind` | `objective` `ally` `hostile` `shop` | |
+| `heading` | degrees, 0 is north | `0` |
+| `health`, `armor` | `0`–`100`; omit to hide | none |
+| `label` | accessible summary | built from blips |
+
+The streets are a fixed decorative pattern, not real map data.

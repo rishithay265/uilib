@@ -1,0 +1,47 @@
+---
+name: grimoire-quest-log
+type: registry:ui
+title: "Grimoire Quest Log"
+description: "A journal of quests that fold open to their objectives, with finished steps struck through and a gem marker filled in."
+categories:
+  - grimoire
+dependencies:
+  - "cn"
+  - "@base-ui/react"
+localRegistryDependencies:
+  - grimoire-theme
+files:
+  - path: grimoire-quest-log.tsx
+    type: registry:ui
+    target: "@ui/grimoire/quest-log.tsx"
+---
+
+Built on Base UI Accordion, so every Accordion root prop (`defaultValue`, `multiple`, `value`) works.
+
+```tsx
+import { GrimoireQuestLog } from "@/components/ui/grimoire/quest-log";
+
+<GrimoireQuestLog
+  defaultValue={["beacons"]}
+  quests={[
+    {
+      id: "beacons",
+      title: "The Three Beacons",
+      region: "Ashvale Fens",
+      objectives: [
+        { label: "Speak with the ferryman", done: true },
+        { label: "Gather moonpetals", progress: [2, 5] },
+      ],
+      reward: "120 renown",
+    },
+  ]}
+/>
+```
+
+| Prop | Values | Default |
+| --- | --- | --- |
+| `status` (per quest) | `active` `complete` `failed` | `active` |
+| `objectives` | `{ label, done?, progress? }[]` | required |
+| `reward`, `region` | per quest | none |
+
+Status is shown as text as well as a sigil.

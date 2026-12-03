@@ -1,0 +1,32 @@
+---
+name: cathode-readout
+type: registry:ui
+title: "Cathode Readout"
+description: "An instrument cell with an indicator lamp, a channel label and a large phosphor numeral; plus the lamp on its own."
+categories:
+  - cathode
+dependencies:
+  - "cn"
+localRegistryDependencies:
+  - cathode-theme
+files:
+  - path: cathode-readout.tsx
+    type: registry:ui
+    target: "@ui/cathode/readout.tsx"
+---
+
+```tsx
+import { CathodeLamp, CathodeReadout } from "@/components/ui/cathode/readout";
+
+<CathodeReadout label="Core temp" value="612" unit="K" detail="Nominal 580–640" />
+<CathodeReadout label="Hull" value="41" unit="%" state="alarm" />
+<CathodeLamp state="warn" label="Fuel low" />
+```
+
+| Prop | Values | Default |
+| --- | --- | --- |
+| `state` | `ok` `warn` `alarm` `off` | `ok` |
+| `label`, `value` | `ReactNode` | required |
+| `unit`, `detail` | `ReactNode` | none |
+
+`warn` and `alarm` lamps blink, and hold steady under reduced motion. The lamp has an accessible name (its state by default), so the state is never colour-only.

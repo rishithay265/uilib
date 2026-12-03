@@ -1,0 +1,40 @@
+---
+name: cathode-terminal
+type: registry:ui
+title: "Cathode Terminal"
+description: "A phosphor terminal session that types out new lines, logs them for screen readers and takes commands."
+categories:
+  - cathode
+dependencies:
+  - "cn"
+localRegistryDependencies:
+  - cathode-theme
+files:
+  - path: cathode-terminal.tsx
+    type: registry:ui
+    target: "@ui/cathode/terminal.tsx"
+---
+
+New lines type themselves out one character at a time. Only finished lines enter the `log` region, so screen readers hear each line once. Under reduced motion everything prints at once.
+
+```tsx
+import { CathodeTerminal } from "@/components/ui/cathode/terminal";
+
+<CathodeTerminal
+  lines={[
+    { kind: "system", text: "MEMORY CHECK ... 640K OK" },
+    { kind: "input", text: "status --deck C" },
+    { text: "DECK C   PRESSURE 101.3 kPa" },
+    { kind: "error", text: "AIRLOCK 2 SEAL DEGRADED" },
+  ]}
+  onCommand={(command) => run(command)}
+/>
+```
+
+| Prop | Values | Default |
+| --- | --- | --- |
+| `lines` | `{ text, kind? }[]`, kind `input` `output` `error` `system` | required |
+| `title` | `ReactNode` | `"TTY-0"` |
+| `prompt` | `string` | `">"` |
+| `typeSpeed` | ms per character, `0` for instant | `18` |
+| `onCommand` | `(command: string) => void`; shows a command field | none |
