@@ -90,6 +90,7 @@ function GrimoireQuestLog({ className, quests, ...props }: GrimoireQuestLogProps
             >
               <ul className="flex flex-col gap-1.5 pr-2 pb-4 pl-9">
                 {quest.objectives.map((objective, index) => (
+                  // oxlint-disable-next-line react/no-array-index-key -- Objectives are a fixed, ordered list; position is their identity.
                   <li key={index} className="flex items-baseline gap-2.5">
                     <span
                       aria-hidden="true"

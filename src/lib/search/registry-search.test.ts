@@ -155,9 +155,11 @@ describe("registry search", () => {
     const records = getRegistrySearchRecords();
     const response = await searchRegistryItems({ query: "", limit: records.length + 1 });
 
+    // Results are paged: the count covers every record, a page holds at most the max limit.
     expect(response.count).toBe(records.length);
+    expect(response.results.length).toBeGreaterThan(0);
     expect(response.results.map((result) => result.name)).toEqual(
-      records.map((record) => record.name),
+      records.slice(0, response.results.length).map((record) => record.name),
     );
   });
 });

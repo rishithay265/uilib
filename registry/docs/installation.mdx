@@ -22,7 +22,7 @@ Register the `@lore` namespace in `components.json` so items can be installed by
 ```json
 {
   "registries": {
-    "@lore": "https://lore.example.com/r/{name}.json"
+    "@lore": "https://lore-ui.vercel.app/r/{name}.json"
   }
 }
 ```
@@ -69,6 +69,7 @@ Lore follows the shadcn convention: dark values apply under a `.dark` class on a
 | Runtime packages | `@base-ui/react`, `cn`, and each theme's `@fontsource` packages, all added by the CLI |
 
 <Callout title="Install URLs">
-  The URLs on this site are built from the registry's `homepage` setting. Until the registry is
-  deployed, they use the placeholder origin `https://lore.example.com`.
+  The URLs on this site are built from the registry's `homepage` setting,
+  `https://lore-ui.vercel.app`. If you fork Lore, change it in `registry/config.ts` before you
+  deploy, or dependency URLs inside the registry JSON will point at the wrong site.
 </Callout>

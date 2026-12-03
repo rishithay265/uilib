@@ -170,8 +170,7 @@
   --cathode-focus: #163d22;
 }
 
-.dark [data-phosphor="green"],
-.dark[data-phosphor="green"] {
+.dark [data-phosphor="green"], .dark[data-phosphor="green"] {
   --cathode-bg: #050b07;
   --cathode-surface: #08110b;
   --cathode-surface-2: #0e1c12;
@@ -187,12 +186,10 @@
 }
 
 @keyframes cathode-blink {
-  0%,
-  49% {
+  0%, 49% {
     opacity: 1;
   }
-  50%,
-  100% {
+  50%, 100% {
     opacity: 0;
   }
 }
@@ -213,8 +210,7 @@
 }
 
 @keyframes cathode-flicker {
-  0%,
-  100% {
+  0%, 100% {
     opacity: 1;
   }
   48% {
@@ -235,23 +231,15 @@
 }
 
 @utility cathode-glow {
-  text-shadow:
-    0 0 1px currentColor,
-    0 0 8px var(--cathode-glow);
+  text-shadow: 0 0 1px currentColor, 0 0 8px var(--cathode-glow);
 }
 
 @utility cathode-screen {
   position: relative;
   isolation: isolate;
   background-color: var(--cathode-surface);
-  background-image: repeating-linear-gradient(
-    to bottom,
-    var(--cathode-band) 0 3.2em,
-    transparent 3.2em 6.4em
-  );
-  box-shadow:
-    inset 0 0 0 1px var(--cathode-line),
-    inset 0 0 60px var(--cathode-bloom);
+  background-image: repeating-linear-gradient(to bottom, var(--cathode-band) 0 3.2em, transparent 3.2em 6.4em);
+  box-shadow: inset 0 0 0 1px var(--cathode-line), inset 0 0 60px var(--cathode-bloom);
   &::after {
     content: "";
     position: absolute;
@@ -259,9 +247,7 @@
     z-index: 1;
     pointer-events: none;
     border-radius: inherit;
-    background-image:
-      repeating-linear-gradient(to bottom, transparent 0 2px, var(--cathode-scanline) 2px 3px),
-      radial-gradient(ellipse at center, transparent 55%, var(--cathode-vignette) 100%);
+    background-image: repeating-linear-gradient(to bottom, transparent 0 2px, var(--cathode-scanline) 2px 3px), radial-gradient(ellipse at center, transparent 55%, var(--cathode-vignette) 100%);
   }
 }
 
@@ -345,13 +331,11 @@
 }
 
 @keyframes getaway-siren {
-  0%,
-  49% {
+  0%, 49% {
     color: var(--getaway-siren-red);
     filter: drop-shadow(0 0 6px var(--getaway-siren-red));
   }
-  50%,
-  100% {
+  50%, 100% {
     color: var(--getaway-siren-blue);
     filter: drop-shadow(0 0 6px var(--getaway-siren-blue));
   }
@@ -362,8 +346,7 @@
     opacity: 0;
     translate: 0 6px;
   }
-  15%,
-  70% {
+  15%, 70% {
     opacity: 1;
     translate: 0 0;
   }
@@ -497,42 +480,26 @@
 }
 
 @keyframes grimoire-ember {
-  0%,
-  100% {
-    box-shadow:
-      0 0 0 1px var(--grimoire-gold),
-      0 0 10px -2px var(--grimoire-gold);
+  0%, 100% {
+    box-shadow: 0 0 0 1px var(--grimoire-gold), 0 0 10px -2px var(--grimoire-gold);
   }
   50% {
-    box-shadow:
-      0 0 0 1px var(--grimoire-gold-bright),
-      0 0 18px 0 var(--grimoire-gold);
+    box-shadow: 0 0 0 1px var(--grimoire-gold-bright), 0 0 18px 0 var(--grimoire-gold);
   }
 }
 
 @utility grimoire-parchment {
   background-color: var(--grimoire-surface);
-  background-image:
-    radial-gradient(120% 80% at 12% 0%, var(--grimoire-stain), transparent 60%),
-    radial-gradient(90% 70% at 100% 100%, var(--grimoire-stain), transparent 55%),
-    radial-gradient(60% 40% at 70% 20%, var(--grimoire-stain), transparent 70%);
+  background-image: radial-gradient(120% 80% at 12% 0%, var(--grimoire-stain), transparent 60%), radial-gradient(90% 70% at 100% 100%, var(--grimoire-stain), transparent 55%), radial-gradient(60% 40% at 70% 20%, var(--grimoire-stain), transparent 70%);
 }
 
 @utility grimoire-frame {
   border: 1px solid var(--grimoire-gold);
-  box-shadow:
-    inset 0 0 0 3px var(--grimoire-surface),
-    inset 0 0 0 4px var(--grimoire-line),
-    0 10px 30px -12px var(--grimoire-shadow);
+  box-shadow: inset 0 0 0 3px var(--grimoire-surface), inset 0 0 0 4px var(--grimoire-line), 0 10px 30px -12px var(--grimoire-shadow);
 }
 
 @utility grimoire-gilt {
-  background-image: linear-gradient(
-    180deg,
-    var(--grimoire-gold-bright),
-    var(--grimoire-gold) 55%,
-    color-mix(in oklab, var(--grimoire-gold) 70%, black)
-  );
+  background-image: linear-gradient(180deg, var(--grimoire-gold-bright), var(--grimoire-gold) 55%, color-mix(in oklab, var(--grimoire-gold) 70%, black));
 }
 
 @utility grimoire-engrave {
@@ -630,8 +597,7 @@
 }
 
 @keyframes halftone-jolt {
-  0%,
-  100% {
+  0%, 100% {
     translate: 0 0;
   }
   25% {
@@ -643,21 +609,9 @@
 }
 
 @utility halftone-dots {
-  background-image:
-    radial-gradient(
-      circle closest-side,
-      var(--halftone-dot-color, var(--halftone-dot)) 62%,
-      transparent 70%
-    ),
-    radial-gradient(
-      circle closest-side,
-      var(--halftone-dot-color, var(--halftone-dot)) 62%,
-      transparent 70%
-    );
+  background-image: radial-gradient(circle closest-side, var(--halftone-dot-color, var(--halftone-dot)) 62%, transparent 70%), radial-gradient(circle closest-side, var(--halftone-dot-color, var(--halftone-dot)) 62%, transparent 70%);
   background-size: var(--halftone-dot-pitch, 7px) var(--halftone-dot-pitch, 7px);
-  background-position:
-    0 0,
-    calc(var(--halftone-dot-pitch, 7px) / 2) calc(var(--halftone-dot-pitch, 7px) / 2);
+  background-position: 0 0, calc(var(--halftone-dot-pitch, 7px) / 2) calc(var(--halftone-dot-pitch, 7px) / 2);
 }
 
 @utility halftone-drop {
@@ -673,13 +627,9 @@
     pointer-events: none;
     translate: var(--halftone-drop, 7px) var(--halftone-drop, 7px);
     transition: translate 120ms ease-out;
-    background-image:
-      radial-gradient(circle closest-side, var(--halftone-dot) 62%, transparent 70%),
-      radial-gradient(circle closest-side, var(--halftone-dot) 62%, transparent 70%);
+    background-image: radial-gradient(circle closest-side, var(--halftone-dot) 62%, transparent 70%), radial-gradient(circle closest-side, var(--halftone-dot) 62%, transparent 70%);
     background-size: 6px 6px;
-    background-position:
-      0 0,
-      3px 3px;
+    background-position: 0 0, 3px 3px;
   }
   &::after {
     content: "";
@@ -695,26 +645,18 @@
 }
 
 @utility halftone-misprint {
-  text-shadow:
-    -0.06em 0.03em 0 var(--halftone-cyan),
-    0.05em -0.02em 0 var(--halftone-magenta);
+  text-shadow: -0.06em 0.03em 0 var(--halftone-cyan), 0.05em -0.02em 0 var(--halftone-magenta);
 }
 
 @utility halftone-lettering {
   font-family: var(--font-halftone-body);
-  font-variation-settings:
-    "INFM" 60,
-    "BNCE" 35;
+  font-variation-settings: "INFM" 60, "BNCE" 35;
   text-transform: uppercase;
   letter-spacing: 0.02em;
 }
 
 @utility halftone-speedlines {
-  background-image: repeating-conic-gradient(
-    from 0deg at 50% 50%,
-    var(--halftone-line) 0deg 2deg,
-    transparent 2deg 11deg
-  );
+  background-image: repeating-conic-gradient(from 0deg at 50% 50%, var(--halftone-line) 0deg 2deg, transparent 2deg 11deg);
 }
 
 @layer base {

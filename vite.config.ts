@@ -80,6 +80,8 @@ const config = defineConfig({
       "**/node_modules/**",
       "registry/items/**/_registry.mdx",
       "src/routeTree.gen.ts",
+      // Generated from the theme items by src/lib/registry/theme-css.node.ts.
+      "src/styles/registry-themes.css",
       "AGENTS.md",
       "README.md",
     ],

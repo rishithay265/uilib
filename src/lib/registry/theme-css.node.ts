@@ -3,7 +3,11 @@ import { dirname, join, relative } from "node:path";
 
 import { parse as parseYaml } from "yaml";
 
-import { createRegistryThemeCss, type RegistryThemeCssSource } from "./theme-css.ts";
+import {
+  createRegistryThemeCss,
+  type CssRuleTree,
+  type RegistryThemeCssSource,
+} from "./theme-css.ts";
 
 const themesDirectory = "registry/items/themes";
 export const registryThemeCssOutputPath = "src/styles/registry-themes.css";
@@ -55,11 +59,45 @@ function parseThemeFrontmatter(path: string, source: string): RegistryThemeCssSo
     throw new Error(`Theme item ${path} is missing YAML frontmatter.`);
   }
 
-  const data = parseYaml(match[1]) as Partial<RegistryThemeCssSource> & { type?: string };
+  const data: unknown = parseYaml(match[1]);
 
-  if (typeof data.name !== "string") {
+  if (!isRecord(data) || typeof data.name !== "string") {
     throw new Error(`Theme item ${path} is missing a name.`);
   }
 
-  return { name: data.name, cssVars: data.cssVars, css: data.css };
+  const { cssVars, css } = data;
+
+  if (cssVars !== undefined && !isCssVarGroups(cssVars)) {
+    throw new Error(`Theme item ${path} has cssVars that are not maps of strings.`);
+  }
+
+  if (css !== undefined && !isCssRuleTree(css)) {
+    throw new Error(`Theme item ${path} has css rules that are not nested maps of strings.`);
+  }
+
+  return { name: data.name, cssVars, css };
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function isStringMap(value: unknown): value is Record<string, string> {
+  return isRecord(value) && Object.values(value).every((entry) => typeof entry === "string");
+}
+
+function isCssVarGroups(value: unknown): value is NonNullable<RegistryThemeCssSource["cssVars"]> {
+  return (
+    isRecord(value) &&
+    Object.entries(value).every(
+      ([group, entries]) => ["theme", "light", "dark"].includes(group) && isStringMap(entries),
+    )
+  );
+}
+
+function isCssRuleTree(value: unknown): value is CssRuleTree {
+  return (
+    isRecord(value) &&
+    Object.values(value).every((entry) => typeof entry === "string" || isCssRuleTree(entry))
+  );
 }

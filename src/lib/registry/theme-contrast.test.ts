@@ -83,10 +83,11 @@ const themes = readdirSync(themesDirectory, { withFileTypes: true })
   .map((entry) => {
     const source = readFileSync(join(themesDirectory, entry.name, "_registry.mdx"), "utf8");
     const frontmatter = /^---\n([\s\S]*?)\n---/u.exec(source)?.[1] ?? "";
-    const data = parseYaml(frontmatter) as {
-      name: string;
-      cssVars: Record<Mode, Record<string, string>>;
-    };
+    const data: unknown = parseYaml(frontmatter);
+
+    if (!isThemeData(data)) {
+      throw new Error(`${entry.name} frontmatter needs a name and light/dark cssVars`);
+    }
 
     return { prefix: data.name.replace(/-theme$/u, ""), cssVars: data.cssVars };
   });
@@ -157,4 +158,28 @@ function luminance(hex: string): number {
   });
 
   return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
+}
+
+function isThemeData(
+  value: unknown,
+): value is { name: string; cssVars: Record<Mode, Record<string, string>> } {
+  if (typeof value !== "object" || value === null || !("name" in value) || !("cssVars" in value)) {
+    return false;
+  }
+
+  const { name, cssVars } = value;
+
+  return (
+    typeof name === "string" &&
+    typeof cssVars === "object" &&
+    cssVars !== null &&
+    "light" in cssVars &&
+    "dark" in cssVars &&
+    [cssVars.light, cssVars.dark].every(
+      (vars) =>
+        typeof vars === "object" &&
+        vars !== null &&
+        Object.values(vars).every((color) => typeof color === "string"),
+    )
+  );
 }

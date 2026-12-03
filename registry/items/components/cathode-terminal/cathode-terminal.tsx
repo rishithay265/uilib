@@ -125,6 +125,7 @@ function CathodeTerminal({
         >
           {lines.slice(0, shown.lines).map((line, index) => (
             <p
+              // oxlint-disable-next-line react/no-array-index-key -- The transcript is append-only and lines may repeat; position is their identity.
               key={index}
               className={cn("break-words whitespace-pre-wrap", kindClasses[line.kind ?? "output"])}
             >
