@@ -1,0 +1,37 @@
+---
+name: grimoire-field
+type: registry:ui
+title: "Grimoire Field"
+description: "A sunken writing well on vellum with a small-capital label, ringed in gold leaf on focus."
+categories:
+  - grimoire
+dependencies:
+  - "cn"
+  - "@base-ui/react"
+localRegistryDependencies:
+  - grimoire-theme
+files:
+  - path: grimoire-field.tsx
+    type: registry:ui
+    target: "@ui/grimoire/field.tsx"
+---
+
+Built on Base UI Field, so labels, descriptions and errors are wired to the control for you.
+
+```tsx
+import {
+  GrimoireField,
+  GrimoireFieldDescription,
+  GrimoireFieldError,
+  GrimoireFieldLabel,
+  GrimoireInput,
+  GrimoireTextarea,
+} from "@/components/ui/grimoire/field";
+
+<GrimoireField>
+  <GrimoireFieldLabel>Name of the hero</GrimoireFieldLabel>
+  <GrimoireInput placeholder="Aldric of the Fens" />
+  <GrimoireFieldDescription>As it shall be written.</GrimoireFieldDescription>
+  <GrimoireFieldError />
+</GrimoireField>
+```

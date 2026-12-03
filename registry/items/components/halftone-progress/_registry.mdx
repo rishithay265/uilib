@@ -1,0 +1,26 @@
+---
+name: halftone-progress
+type: registry:ui
+title: "Halftone Progress"
+description: "A power meter: inked tube, hatched process-ink fill and a lettered percentage readout."
+categories:
+  - halftone
+dependencies:
+  - "cn"
+  - "@base-ui/react"
+localRegistryDependencies:
+  - halftone-theme
+files:
+  - path: halftone-progress.tsx
+    type: registry:ui
+    target: "@ui/halftone/progress.tsx"
+---
+
+Renders a real `progressbar` with an accessible name from `label`.
+
+```tsx
+import { HalftoneProgress } from "@/components/ui/halftone/progress";
+
+<HalftoneProgress label="Power level" value={72} />
+<HalftoneProgress label="Shield" value={30} tone="accent-2" />
+```

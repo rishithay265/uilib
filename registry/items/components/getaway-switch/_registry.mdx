@@ -1,0 +1,29 @@
+---
+name: getaway-switch
+type: registry:ui
+title: "Getaway Switch"
+description: "A settings-menu selector with two segments, the live one inverted. A real switch underneath."
+categories:
+  - getaway
+dependencies:
+  - "cn"
+  - "@base-ui/react"
+localRegistryDependencies:
+  - getaway-theme
+files:
+  - path: getaway-switch.tsx
+    type: registry:ui
+    target: "@ui/getaway/switch.tsx"
+---
+
+Both segment labels are visible, so the state never depends on colour. Rename them with `labels`.
+
+```tsx
+import { GetawaySwitch } from "@/components/ui/getaway/switch";
+
+<label className="flex items-center justify-between gap-6">
+  Radio in cars
+  <GetawaySwitch defaultChecked />
+</label>
+<GetawaySwitch labels={["Manual", "Auto"]} />
+```

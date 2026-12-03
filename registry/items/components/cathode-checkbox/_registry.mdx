@@ -1,0 +1,26 @@
+---
+name: cathode-checkbox
+type: registry:ui
+title: "Cathode Checkbox"
+description: "A character-cell checkbox printed as [ ], [X] or [-]."
+categories:
+  - cathode
+dependencies:
+  - "cn"
+  - "@base-ui/react"
+localRegistryDependencies:
+  - cathode-theme
+files:
+  - path: cathode-checkbox.tsx
+    type: registry:ui
+    target: "@ui/cathode/checkbox.tsx"
+---
+
+```tsx
+import { CathodeCheckbox } from "@/components/ui/cathode/checkbox";
+
+<label className="flex items-center gap-2">
+  <CathodeCheckbox defaultChecked />
+  Seal airlock
+</label>
+```

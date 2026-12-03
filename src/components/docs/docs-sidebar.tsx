@@ -181,5 +181,5 @@ function isRegistryItemActive(
 }
 
 function getSidebarItemGroup(item: SiteNavigationItem | undefined): string | undefined {
-  return item?.kind === "docs" ? item.group : undefined;
+  return item?.group;
 }

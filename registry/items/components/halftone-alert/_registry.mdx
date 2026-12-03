@@ -1,0 +1,25 @@
+---
+name: halftone-alert
+type: registry:ui
+title: "Halftone Alert"
+description: "A narration caption box for status messages, in narrator yellow, alarm red or all-clear green."
+categories:
+  - halftone
+dependencies:
+  - "cn"
+localRegistryDependencies:
+  - halftone-theme
+files:
+  - path: halftone-alert.tsx
+    type: registry:ui
+    target: "@ui/halftone/alert.tsx"
+---
+
+Defaults to `role="status"`; pass `role="alert"` for urgent messages that should interrupt a screen reader.
+
+```tsx
+import { HalftoneAlert } from "@/components/ui/halftone/alert";
+
+<HalftoneAlert title="Meanwhile…">Your draft was saved to the vault.</HalftoneAlert>
+<HalftoneAlert variant="danger" role="alert" title="Danger!">The deadline is in one hour.</HalftoneAlert>
+```

@@ -1,0 +1,174 @@
+---
+name: cathode-theme
+type: registry:theme
+title: Cathode Theme
+description: Cassette-futurist terminal tokens. One phosphor colour on tinted black, scanlines and bloom in dark mode, green-bar printout paper in light mode.
+categories:
+  - cathode
+dependencies:
+  - "@fontsource/vt323"
+  - "@fontsource/ibm-plex-mono"
+cssVars:
+  theme:
+    font-cathode-display: '"VT323", "IBM Plex Mono", ui-monospace, monospace'
+    font-cathode-body: '"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace'
+    color-cathode-bg: var(--cathode-bg)
+    color-cathode-surface: var(--cathode-surface)
+    color-cathode-surface-2: var(--cathode-surface-2)
+    color-cathode-fg: var(--cathode-fg)
+    color-cathode-muted: var(--cathode-muted)
+    color-cathode-line: var(--cathode-line)
+    color-cathode-accent: var(--cathode-accent)
+    color-cathode-accent-fg: var(--cathode-accent-fg)
+    color-cathode-accent-2: var(--cathode-accent-2)
+    color-cathode-accent-2-fg: var(--cathode-accent-2-fg)
+    color-cathode-danger: var(--cathode-danger)
+    color-cathode-danger-fg: var(--cathode-danger-fg)
+    color-cathode-success: var(--cathode-success)
+    color-cathode-success-fg: var(--cathode-success-fg)
+    color-cathode-focus: var(--cathode-focus)
+    color-cathode-band: var(--cathode-band)
+  light:
+    cathode-bg: "#efede2"
+    cathode-surface: "#f9f7ee"
+    cathode-surface-2: "#e4ede0"
+    cathode-fg: "#1c231b"
+    cathode-muted: "#4b5748"
+    cathode-line: "#6b7866"
+    cathode-accent: "#1c231b"
+    cathode-accent-fg: "#f9f7ee"
+    cathode-accent-2: "#2b5a37"
+    cathode-accent-2-fg: "#f9f7ee"
+    cathode-danger: "#a8231b"
+    cathode-danger-fg: "#f9f7ee"
+    cathode-success: "#2b5a37"
+    cathode-success-fg: "#f9f7ee"
+    cathode-focus: "#1c231b"
+    cathode-band: "#dfe9d9"
+    cathode-glow: "transparent"
+    cathode-bloom: "transparent"
+    cathode-scanline: "transparent"
+    cathode-vignette: "transparent"
+  dark:
+    cathode-bg: "#0b0905"
+    cathode-surface: "#120e07"
+    cathode-surface-2: "#1c160b"
+    cathode-fg: "#ffb43c"
+    cathode-muted: "#b97f2c"
+    cathode-line: "#8e611d"
+    cathode-accent: "#ffb43c"
+    cathode-accent-fg: "#0b0905"
+    cathode-accent-2: "#ffe0a3"
+    cathode-accent-2-fg: "#0b0905"
+    cathode-danger: "#ff4a2e"
+    cathode-danger-fg: "#0b0905"
+    cathode-success: "#ffe0a3"
+    cathode-success-fg: "#0b0905"
+    cathode-focus: "#ffe0a3"
+    cathode-band: "transparent"
+    cathode-glow: "rgb(255 160 40 / 0.55)"
+    cathode-bloom: "rgb(255 160 40 / 0.14)"
+    cathode-scanline: "rgb(0 0 0 / 0.32)"
+    cathode-vignette: "rgb(0 0 0 / 0.55)"
+css:
+  '@import "@fontsource/vt323"': {}
+  '@import "@fontsource/ibm-plex-mono/400.css"': {}
+  '@import "@fontsource/ibm-plex-mono/600.css"': {}
+  '[data-phosphor="green"]':
+    --cathode-fg: "#163d22"
+    --cathode-muted: "#3d5a44"
+    --cathode-accent: "#163d22"
+    --cathode-accent-2: "#1f6a37"
+    --cathode-success: "#1f6a37"
+    --cathode-focus: "#163d22"
+  '.dark [data-phosphor="green"], .dark[data-phosphor="green"]':
+    --cathode-bg: "#050b07"
+    --cathode-surface: "#08110b"
+    --cathode-surface-2: "#0e1c12"
+    --cathode-fg: "#4dff88"
+    --cathode-muted: "#2fae5a"
+    --cathode-line: "#1f7a3d"
+    --cathode-accent: "#4dff88"
+    --cathode-accent-2: "#c4ffd6"
+    --cathode-success: "#c4ffd6"
+    --cathode-focus: "#c4ffd6"
+    --cathode-glow: "rgb(60 255 120 / 0.5)"
+    --cathode-bloom: "rgb(60 255 120 / 0.12)"
+  "@keyframes cathode-blink":
+    "0%, 49%":
+      opacity: "1"
+    "50%, 100%":
+      opacity: "0"
+  "@keyframes cathode-power-on":
+    "0%":
+      transform: "scaleY(0.004) scaleX(0.6)"
+      filter: "brightness(3)"
+    "40%":
+      transform: "scaleY(0.004) scaleX(1)"
+      filter: "brightness(3)"
+    "100%":
+      transform: "scale(1)"
+      filter: "brightness(1)"
+  "@keyframes cathode-flicker":
+    "0%, 100%":
+      opacity: "1"
+    "48%":
+      opacity: "0.94"
+    "50%":
+      opacity: "0.985"
+  "@keyframes cathode-scroll":
+    from:
+      background-position: "0 0"
+    to:
+      background-position: "0 100%"
+  "@utility cathode-glow":
+    text-shadow: "0 0 1px currentColor, 0 0 8px var(--cathode-glow)"
+  "@utility cathode-screen":
+    position: relative
+    isolation: isolate
+    background-color: var(--cathode-surface)
+    background-image: "repeating-linear-gradient(to bottom, var(--cathode-band) 0 3.2em, transparent 3.2em 6.4em)"
+    box-shadow: "inset 0 0 0 1px var(--cathode-line), inset 0 0 60px var(--cathode-bloom)"
+    "&::after":
+      content: '""'
+      position: absolute
+      inset: "0"
+      z-index: "1"
+      pointer-events: none
+      border-radius: inherit
+      background-image: "repeating-linear-gradient(to bottom, transparent 0 2px, var(--cathode-scanline) 2px 3px), radial-gradient(ellipse at center, transparent 55%, var(--cathode-vignette) 100%)"
+  "@utility cathode-inverse":
+    background-color: var(--cathode-accent)
+    color: var(--cathode-accent-fg)
+    text-shadow: "0 0 10px var(--cathode-glow)"
+    box-shadow: "0 0 14px var(--cathode-bloom)"
+  "@utility cathode-label":
+    font-family: var(--font-cathode-display)
+    text-transform: uppercase
+    letter-spacing: "0.12em"
+  "@layer base":
+    "@media (prefers-reduced-motion: reduce)":
+      "[data-cathode-motion]":
+        animation: none !important
+        transition: none !important
+---
+
+The token layer for every `cathode-*` component. Each component lists it as a dependency.
+
+Cathode is strictly **one ink**: everything is drawn in the phosphor colour (`text-cathode-fg`) and its dim
+variant (`text-cathode-muted`). Emphasis is inverse video (`cathode-inverse`), never a second hue. The
+only exception is `cathode-danger`, the red alarm lamp.
+
+- **Dark mode is the screen.** Amber P3 phosphor on tinted black with scanlines, vignette and bloom
+  (`cathode-screen`, `cathode-glow`).
+- **Light mode is the printout.** Carbon ink on tractor-feed paper with pale green bars. The glow,
+  scanline and vignette tokens collapse to `transparent`, so the same markup prints cleanly.
+- **Green phosphor** is one attribute away: put `data-phosphor="green"` on `<html>` or any container.
+- **Two OFL fonts**: VT323 (`font-cathode-display`), drawn from a 1980s terminal ROM, for labels and
+  readouts, and IBM Plex Mono (`font-cathode-body`) for running text.
+
+```tsx
+<div className="cathode-screen p-4 font-cathode-body text-cathode-fg">
+  <p className="cathode-label cathode-glow text-xl">SYS.STATUS: NOMINAL</p>
+</div>
+```

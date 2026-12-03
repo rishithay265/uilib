@@ -1,0 +1,45 @@
+---
+name: grimoire-card
+type: registry:ui
+title: "Grimoire Card"
+description: "A leaf of stained vellum in a gilt double rule, with filigree corners and a centred, engraved title."
+categories:
+  - grimoire
+dependencies:
+  - "cn"
+localRegistryDependencies:
+  - grimoire-theme
+  - grimoire-ornament
+files:
+  - path: grimoire-card.tsx
+    type: registry:ui
+    target: "@ui/grimoire/card.tsx"
+---
+
+Add `grimoire-dropcap` to the first paragraph for a rubricated initial.
+
+```tsx
+import {
+  GrimoireCard,
+  GrimoireCardContent,
+  GrimoireCardDescription,
+  GrimoireCardFooter,
+  GrimoireCardHeader,
+  GrimoireCardTitle,
+} from "@/components/ui/grimoire/card";
+
+<GrimoireCard>
+  <GrimoireCardHeader>
+    <GrimoireCardTitle>The Lantern of Ashvale</GrimoireCardTitle>
+    <GrimoireCardDescription>Relic, bound to the bearer</GrimoireCardDescription>
+  </GrimoireCardHeader>
+  <GrimoireCardContent>
+    <p className="grimoire-dropcap">Wrought in the glassworks below the old abbey…</p>
+  </GrimoireCardContent>
+  <GrimoireCardFooter>…</GrimoireCardFooter>
+</GrimoireCard>
+```
+
+| Prop | Values | Default |
+| --- | --- | --- |
+| `ornate` | `boolean`: draw filigree corners | `true` |

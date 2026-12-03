@@ -1,0 +1,34 @@
+---
+name: grimoire-ornament
+type: registry:ui
+title: "Grimoire Ornament"
+description: "Gilt dividers with a central lozenge and filigree corners for any framed surface."
+categories:
+  - grimoire
+dependencies:
+  - "cn"
+localRegistryDependencies:
+  - grimoire-theme
+files:
+  - path: grimoire-ornament.tsx
+    type: registry:ui
+    target: "@ui/grimoire/ornament.tsx"
+---
+
+Pure SVG, decorative only: the divider is a `separator` and the corners are `aria-hidden`.
+
+```tsx
+import { GrimoireCorners, GrimoireDivider } from "@/components/ui/grimoire/ornament";
+
+<GrimoireDivider label="Chapter the Third" />
+
+<div className="relative grimoire-parchment grimoire-frame">
+  <GrimoireCorners />
+  …
+</div>
+```
+
+| Export | Props |
+| --- | --- |
+| `GrimoireDivider` | `label?: ReactNode` plus `div` props |
+| `GrimoireCorners` | `inset?: number` (px, default `6`) |

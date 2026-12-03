@@ -1,0 +1,39 @@
+---
+name: getaway-card
+type: registry:ui
+title: "Getaway Card"
+description: "A smoked-glass menu panel with a painted sunset banner, a caps header strip and selectable rows."
+categories:
+  - getaway
+dependencies:
+  - "cn"
+localRegistryDependencies:
+  - getaway-theme
+files:
+  - path: getaway-card.tsx
+    type: registry:ui
+    target: "@ui/getaway/card.tsx"
+---
+
+Compose a pause-menu column: `GetawayCardBanner` paints the brush-script title, `GetawayCardHeader` is the black caps strip with a `GetawayCardMeta` counter, and `GetawayCardRow` items highlight with `data-active` or `aria-current`.
+
+```tsx
+import {
+  GetawayCard,
+  GetawayCardBanner,
+  GetawayCardHeader,
+  GetawayCardMeta,
+  GetawayCardRow,
+  GetawayCardTitle,
+} from "@/components/ui/getaway/card";
+
+<GetawayCard>
+  <GetawayCardBanner title="Safehouse" />
+  <GetawayCardHeader>
+    <GetawayCardTitle>Wardrobe</GetawayCardTitle>
+    <GetawayCardMeta>1/3</GetawayCardMeta>
+  </GetawayCardHeader>
+  <GetawayCardRow data-active>Night drive <span>$0</span></GetawayCardRow>
+  <GetawayCardRow>Beach day <span>$420</span></GetawayCardRow>
+</GetawayCard>
+```

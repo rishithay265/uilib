@@ -1,0 +1,34 @@
+---
+name: getaway-field
+type: registry:ui
+title: "Getaway Field"
+description: "HUD text entry parts: a glass well with a hard baseline that turns neon on focus, plus caps label, hint and error."
+categories:
+  - getaway
+dependencies:
+  - "cn"
+  - "@base-ui/react"
+localRegistryDependencies:
+  - getaway-theme
+files:
+  - path: getaway-field.tsx
+    type: registry:ui
+    target: "@ui/getaway/field.tsx"
+---
+
+Built on Base UI Field, so label, description and error are associated with the control automatically.
+
+```tsx
+import {
+  GetawayField,
+  GetawayFieldDescription,
+  GetawayFieldLabel,
+  GetawayInput,
+} from "@/components/ui/getaway/field";
+
+<GetawayField>
+  <GetawayFieldLabel>Plate number</GetawayFieldLabel>
+  <GetawayInput placeholder="8BALL88" />
+  <GetawayFieldDescription>Custom plates cost $500.</GetawayFieldDescription>
+</GetawayField>
+```

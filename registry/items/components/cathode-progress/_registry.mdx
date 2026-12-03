@@ -1,0 +1,26 @@
+---
+name: cathode-progress
+type: registry:ui
+title: "Cathode Progress"
+description: "A segmented terminal meter between brackets with a zero-padded readout, over a real progressbar."
+categories:
+  - cathode
+dependencies:
+  - "cn"
+  - "@base-ui/react"
+localRegistryDependencies:
+  - cathode-theme
+files:
+  - path: cathode-progress.tsx
+    type: registry:ui
+    target: "@ui/cathode/progress.tsx"
+---
+
+The glyphs are decorative; the root is a Base UI `progressbar` that exposes the value and label.
+
+```tsx
+import { CathodeProgress } from "@/components/ui/cathode/progress";
+
+<CathodeProgress label="Reactor output" value={64} />
+<CathodeProgress label="Hull integrity" value={18} tone="danger" cells={16} />
+```

@@ -1,0 +1,43 @@
+---
+name: cathode-dialog
+type: registry:ui
+title: "Cathode Dialog"
+description: "A modal window that powers on like a tube, with an inverse-video title bar and scanline backdrop."
+categories:
+  - cathode
+dependencies:
+  - "cn"
+  - "@base-ui/react"
+localRegistryDependencies:
+  - cathode-theme
+files:
+  - path: cathode-dialog.tsx
+    type: registry:ui
+    target: "@ui/cathode/dialog.tsx"
+---
+
+Focus is trapped and restored, and `Escape` closes it (Base UI Dialog). The power-on animation is skipped under `prefers-reduced-motion`.
+
+```tsx
+import {
+  CathodeDialog,
+  CathodeDialogClose,
+  CathodeDialogContent,
+  CathodeDialogDescription,
+  CathodeDialogFooter,
+  CathodeDialogTitle,
+  CathodeDialogTrigger,
+} from "@/components/ui/cathode/dialog";
+import { CathodeButton } from "@/components/ui/cathode/button";
+
+<CathodeDialog>
+  <CathodeDialogTrigger render={<CathodeButton variant="danger" />}>Self-destruct</CathodeDialogTrigger>
+  <CathodeDialogContent>
+    <CathodeDialogTitle>Override required</CathodeDialogTitle>
+    <CathodeDialogDescription>…</CathodeDialogDescription>
+    <CathodeDialogFooter>
+      <CathodeDialogClose render={<CathodeButton variant="secondary" />}>Cancel</CathodeDialogClose>
+    </CathodeDialogFooter>
+  </CathodeDialogContent>
+</CathodeDialog>
+```

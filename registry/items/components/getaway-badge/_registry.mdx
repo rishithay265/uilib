@@ -1,0 +1,24 @@
+---
+name: getaway-badge
+type: registry:ui
+title: "Getaway Badge"
+description: "A raked HUD tag: a slanted parallelogram of flat colour with tracked condensed caps."
+categories:
+  - getaway
+dependencies:
+  - "cn"
+localRegistryDependencies:
+  - getaway-theme
+files:
+  - path: getaway-badge.tsx
+    type: registry:ui
+    target: "@ui/getaway/badge.tsx"
+---
+
+```tsx
+import { GetawayBadge } from "@/components/ui/getaway/badge";
+
+<GetawayBadge>New contact</GetawayBadge>
+<GetawayBadge variant="success">+$2,500</GetawayBadge>
+<GetawayBadge variant="danger">Wanted</GetawayBadge>
+```

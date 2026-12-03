@@ -1,0 +1,26 @@
+---
+name: cathode-switch
+type: registry:ui
+title: "Cathode Switch"
+description: "A text-mode toggle: a bracketed slot with a solid block that jumps cell to cell, its state printed beside it."
+categories:
+  - cathode
+dependencies:
+  - "cn"
+  - "@base-ui/react"
+localRegistryDependencies:
+  - cathode-theme
+files:
+  - path: cathode-switch.tsx
+    type: registry:ui
+    target: "@ui/cathode/switch.tsx"
+---
+
+```tsx
+import { CathodeSwitch } from "@/components/ui/cathode/switch";
+
+<label className="flex items-center justify-between gap-6">
+  Auto-pilot
+  <CathodeSwitch defaultChecked />
+</label>
+```

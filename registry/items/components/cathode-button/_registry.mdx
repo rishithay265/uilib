@@ -1,0 +1,32 @@
+---
+name: cathode-button
+type: registry:ui
+title: "Cathode Button"
+description: "A terminal command: inverse-video primary, bracketed secondary, a ghost that reveals a prompt, and an alarm-red danger."
+categories:
+  - cathode
+dependencies:
+  - "cn"
+localRegistryDependencies:
+  - cathode-theme
+files:
+  - path: cathode-button.tsx
+    type: registry:ui
+    target: "@ui/cathode/button.tsx"
+---
+
+Everything renders in the single phosphor ink. Emphasis is inverse video, never a second colour.
+
+```tsx
+import { CathodeButton } from "@/components/ui/cathode/button";
+
+<CathodeButton>Execute</CathodeButton>
+<CathodeButton variant="secondary">Abort</CathodeButton>
+<CathodeButton variant="ghost">Help</CathodeButton>
+<CathodeButton variant="danger">Purge</CathodeButton>
+```
+
+| Prop | Values | Default |
+| --- | --- | --- |
+| `variant` | `primary` `secondary` `ghost` `danger` | `primary` |
+| `size` | `sm` `md` `lg` `icon` | `md` |

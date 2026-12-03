@@ -1,0 +1,43 @@
+---
+name: grimoire-dialog
+type: registry:ui
+title: "Grimoire Dialog"
+description: "A sealed missive that unrolls from the top over a candlelit vignette, framed with filigree corners."
+categories:
+  - grimoire
+dependencies:
+  - "cn"
+  - "@base-ui/react"
+localRegistryDependencies:
+  - grimoire-theme
+  - grimoire-ornament
+files:
+  - path: grimoire-dialog.tsx
+    type: registry:ui
+    target: "@ui/grimoire/dialog.tsx"
+---
+
+Under reduced motion the missive fades in instead of unrolling.
+
+```tsx
+import {
+  GrimoireDialog,
+  GrimoireDialogClose,
+  GrimoireDialogContent,
+  GrimoireDialogDescription,
+  GrimoireDialogFooter,
+  GrimoireDialogTitle,
+  GrimoireDialogTrigger,
+} from "@/components/ui/grimoire/dialog";
+
+<GrimoireDialog>
+  <GrimoireDialogTrigger render={<GrimoireButton />}>Open</GrimoireDialogTrigger>
+  <GrimoireDialogContent>
+    <GrimoireDialogTitle>A Summons</GrimoireDialogTitle>
+    <GrimoireDialogDescription>…</GrimoireDialogDescription>
+    <GrimoireDialogFooter>
+      <GrimoireDialogClose render={<GrimoireButton />}>Accept</GrimoireDialogClose>
+    </GrimoireDialogFooter>
+  </GrimoireDialogContent>
+</GrimoireDialog>
+```

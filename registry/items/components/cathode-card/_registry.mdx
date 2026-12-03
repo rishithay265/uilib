@@ -1,0 +1,38 @@
+---
+name: cathode-card
+type: registry:ui
+title: "Cathode Card"
+description: "A text-mode window: a double-ruled frame on the phosphor screen with its title set into the top rule."
+categories:
+  - cathode
+dependencies:
+  - "cn"
+localRegistryDependencies:
+  - cathode-theme
+files:
+  - path: cathode-card.tsx
+    type: registry:ui
+    target: "@ui/cathode/card.tsx"
+---
+
+In dark mode the window is a CRT (scanlines, bloom, vignette). In light mode the same markup prints on green-bar tractor-feed paper.
+
+```tsx
+import {
+  CathodeCard,
+  CathodeCardContent,
+  CathodeCardDescription,
+  CathodeCardFooter,
+  CathodeCardHeader,
+  CathodeCardTitle,
+} from "@/components/ui/cathode/card";
+
+<CathodeCard>
+  <CathodeCardTitle>Life support</CathodeCardTitle>
+  <CathodeCardHeader>
+    <CathodeCardDescription>Deck C, compartment 4</CathodeCardDescription>
+  </CathodeCardHeader>
+  <CathodeCardContent>O2 21.4% / CO2 0.04%</CathodeCardContent>
+  <CathodeCardFooter>…</CathodeCardFooter>
+</CathodeCard>
+```

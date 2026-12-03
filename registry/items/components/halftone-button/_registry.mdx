@@ -1,0 +1,32 @@
+---
+name: halftone-button
+type: registry:ui
+title: "Halftone Button"
+description: "A lettered action plaque with an ink-line border, flat process-ink fill and a dotted drop shadow that it presses into."
+categories:
+  - halftone
+dependencies:
+  - "cn"
+localRegistryDependencies:
+  - halftone-theme
+files:
+  - path: halftone-button.tsx
+    type: registry:ui
+    target: "@ui/halftone/button.tsx"
+---
+
+The plaque tilts a degree on hover and pushes down onto its dot shadow when pressed. Labels are set in the display face, so keep them to one or two punchy words.
+
+```tsx
+import { HalftoneButton } from "@/components/ui/halftone/button";
+
+<HalftoneButton>Join the team</HalftoneButton>
+<HalftoneButton variant="secondary">Read issue #1</HalftoneButton>
+<HalftoneButton variant="ghost">Skip</HalftoneButton>
+<HalftoneButton variant="danger" size="sm">Self-destruct</HalftoneButton>
+```
+
+| Prop | Values | Default |
+| --- | --- | --- |
+| `variant` | `primary` `secondary` `ghost` `danger` | `primary` |
+| `size` | `sm` `md` `lg` `icon` | `md` |

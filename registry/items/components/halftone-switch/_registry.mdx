@@ -1,0 +1,28 @@
+---
+name: halftone-switch
+type: registry:ui
+title: "Halftone Switch"
+description: "An inked toggle whose thumb carries ON/OFF lettering while the track floods with a blue dot screen."
+categories:
+  - halftone
+dependencies:
+  - "cn"
+  - "@base-ui/react"
+localRegistryDependencies:
+  - halftone-theme
+files:
+  - path: halftone-switch.tsx
+    type: registry:ui
+    target: "@ui/halftone/switch.tsx"
+---
+
+The thumb is lettered, so the state reads without colour. Pair it with a visible label.
+
+```tsx
+import { HalftoneSwitch } from "@/components/ui/halftone/switch";
+
+<label className="flex items-center gap-3">
+  <HalftoneSwitch defaultChecked />
+  Sound effects
+</label>
+```

@@ -1,0 +1,24 @@
+---
+name: cathode-badge
+type: registry:ui
+title: "Cathode Badge"
+description: "A boxed status code like [ONLINE], with an optional steady or blinking status lamp."
+categories:
+  - cathode
+dependencies:
+  - "cn"
+localRegistryDependencies:
+  - cathode-theme
+files:
+  - path: cathode-badge.tsx
+    type: registry:ui
+    target: "@ui/cathode/badge.tsx"
+---
+
+```tsx
+import { CathodeBadge } from "@/components/ui/cathode/badge";
+
+<CathodeBadge lamp="on">Online</CathodeBadge>
+<CathodeBadge variant="secondary">v2.0.4</CathodeBadge>
+<CathodeBadge variant="danger" lamp="blink">Breach</CathodeBadge>
+```

@@ -1,0 +1,166 @@
+---
+name: getaway-theme
+type: registry:theme
+title: Getaway Theme
+description: Open-world crime-caper HUD tokens. Smoked-glass panels, condensed caps, cash green, siren red and blue, a sunset gradient.
+categories:
+  - getaway
+dependencies:
+  - "@fontsource/anton"
+  - "@fontsource/barlow-semi-condensed"
+  - "@fontsource/mr-dafoe"
+cssVars:
+  theme:
+    font-getaway-display: '"Anton", "Impact", "Arial Narrow", sans-serif'
+    font-getaway-body: '"Barlow Semi Condensed", "Arial Narrow", system-ui, sans-serif'
+    font-getaway-script: '"Mr Dafoe", "Brush Script MT", cursive'
+    color-getaway-bg: var(--getaway-bg)
+    color-getaway-surface: var(--getaway-surface)
+    color-getaway-surface-2: var(--getaway-surface-2)
+    color-getaway-glass: var(--getaway-glass)
+    color-getaway-fg: var(--getaway-fg)
+    color-getaway-muted: var(--getaway-muted)
+    color-getaway-line: var(--getaway-line)
+    color-getaway-line-strong: var(--getaway-line-strong)
+    color-getaway-accent: var(--getaway-accent)
+    color-getaway-accent-fg: var(--getaway-accent-fg)
+    color-getaway-accent-2: var(--getaway-accent-2)
+    color-getaway-accent-2-fg: var(--getaway-accent-2-fg)
+    color-getaway-danger: var(--getaway-danger)
+    color-getaway-danger-fg: var(--getaway-danger-fg)
+    color-getaway-success: var(--getaway-success)
+    color-getaway-success-fg: var(--getaway-success-fg)
+    color-getaway-focus: var(--getaway-focus)
+    color-getaway-cash: var(--getaway-cash)
+    color-getaway-gold: var(--getaway-gold)
+    color-getaway-siren-red: var(--getaway-siren-red)
+    color-getaway-siren-blue: var(--getaway-siren-blue)
+    color-getaway-health: var(--getaway-health)
+    color-getaway-armor: var(--getaway-armor)
+  light:
+    getaway-bg: "#f1ebe1"
+    getaway-surface: "#fffdf9"
+    getaway-surface-2: "#e7dfd2"
+    getaway-glass: "rgb(255 253 249 / 0.86)"
+    getaway-fg: "#0c0b10"
+    getaway-muted: "#57545f"
+    getaway-line: "rgb(12 11 16 / 0.14)"
+    getaway-line-strong: "#7c7884"
+    getaway-accent: "#cc0f66"
+    getaway-accent-fg: "#ffffff"
+    getaway-accent-2: "#087a8f"
+    getaway-accent-2-fg: "#ffffff"
+    getaway-danger: "#c21d27"
+    getaway-danger-fg: "#ffffff"
+    getaway-success: "#18782f"
+    getaway-success-fg: "#ffffff"
+    getaway-focus: "#087a8f"
+    getaway-cash: "#18782f"
+    getaway-gold: "#8f6200"
+    getaway-siren-red: "#d81e2a"
+    getaway-siren-blue: "#1f5fe0"
+    getaway-health: "#2e9a45"
+    getaway-armor: "#2f78d0"
+    getaway-sunset: "linear-gradient(100deg, #ff2e88 0%, #ff6a3d 55%, #ffc23c 100%)"
+    getaway-text-stroke: "#0c0b10"
+  dark:
+    getaway-bg: "#07070c"
+    getaway-surface: "#111119"
+    getaway-surface-2: "#1d1d29"
+    getaway-glass: "rgb(9 9 14 / 0.78)"
+    getaway-fg: "#f6f6f8"
+    getaway-muted: "#a5a5b4"
+    getaway-line: "rgb(255 255 255 / 0.13)"
+    getaway-line-strong: "#6f6f82"
+    getaway-accent: "#ff2e88"
+    getaway-accent-fg: "#07070c"
+    getaway-accent-2: "#22d3f0"
+    getaway-accent-2-fg: "#07070c"
+    getaway-danger: "#ff4049"
+    getaway-danger-fg: "#07070c"
+    getaway-success: "#6fd66b"
+    getaway-success-fg: "#07070c"
+    getaway-focus: "#22d3f0"
+    getaway-cash: "#6fd66b"
+    getaway-gold: "#f5c242"
+    getaway-siren-red: "#ff3340"
+    getaway-siren-blue: "#3d7bff"
+    getaway-health: "#5cc86a"
+    getaway-armor: "#4a9cff"
+    getaway-sunset: "linear-gradient(100deg, #ff2e88 0%, #ff6a3d 55%, #ffc23c 100%)"
+    getaway-text-stroke: "#000000"
+css:
+  '@import "@fontsource/anton"': {}
+  '@import "@fontsource/barlow-semi-condensed/500.css"': {}
+  '@import "@fontsource/barlow-semi-condensed/600.css"': {}
+  '@import "@fontsource/barlow-semi-condensed/700.css"': {}
+  '@import "@fontsource/mr-dafoe"': {}
+  "@keyframes getaway-siren":
+    "0%, 49%":
+      color: var(--getaway-siren-red)
+      filter: "drop-shadow(0 0 6px var(--getaway-siren-red))"
+    "50%, 100%":
+      color: var(--getaway-siren-blue)
+      filter: "drop-shadow(0 0 6px var(--getaway-siren-blue))"
+  "@keyframes getaway-cash-float":
+    "0%":
+      opacity: "0"
+      translate: "0 6px"
+    "15%, 70%":
+      opacity: "1"
+      translate: "0 0"
+    "100%":
+      opacity: "0"
+      translate: "0 -14px"
+  "@keyframes getaway-slide":
+    from:
+      opacity: "0"
+      translate: "-16px 0"
+    to:
+      opacity: "1"
+      translate: "0 0"
+  "@keyframes getaway-sweep":
+    from:
+      rotate: "0deg"
+    to:
+      rotate: "360deg"
+  "@utility getaway-glass":
+    background-color: var(--getaway-glass)
+    backdrop-filter: "blur(10px) saturate(1.2)"
+  "@utility getaway-sunset":
+    background-image: var(--getaway-sunset)
+  "@utility getaway-stroke":
+    paint-order: stroke fill
+    -webkit-text-stroke: "0.12em var(--getaway-text-stroke)"
+    text-shadow: "0.04em 0.06em 0 var(--getaway-text-stroke)"
+  "@utility getaway-caps":
+    font-family: var(--font-getaway-body)
+    font-weight: "600"
+    text-transform: uppercase
+    letter-spacing: "0.08em"
+  "@layer base":
+    "@media (prefers-reduced-motion: reduce)":
+      "[data-getaway-motion]":
+        animation: none !important
+        transition: none !important
+---
+
+The token layer for every `getaway-*` component. Each component lists it as a dependency, so you
+rarely install it by hand.
+
+It adds:
+
+- **HUD roles** as Tailwind colors: `bg-getaway-glass` (smoked glass), `text-getaway-fg`, `bg-getaway-surface`,
+  plus the game vocabulary: `getaway-cash`, `getaway-gold`, `getaway-siren-red`, `getaway-siren-blue`,
+  `getaway-health` and `getaway-armor`.
+- **Three OFL fonts**: Anton for headline numerals (`font-getaway-display`), Barlow Semi Condensed for
+  HUD copy (`font-getaway-body`) and Mr Dafoe for the brush-script signage (`font-getaway-script`).
+- **Utilities**: `getaway-glass` (blurred translucent panel), `getaway-sunset` (the pink-to-gold gradient),
+  `getaway-stroke` (outlined banner type) and `getaway-caps` (tracked condensed labels).
+
+```tsx
+<div className="getaway-glass p-4 text-getaway-fg">
+  <p className="getaway-caps text-xs text-getaway-muted">Wallet</p>
+  <p className="font-getaway-display text-3xl text-getaway-cash">$48,250</p>
+</div>
+```

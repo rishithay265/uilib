@@ -1,0 +1,25 @@
+---
+name: getaway-alert
+type: registry:ui
+title: "Getaway Alert"
+description: "A phone-feed notification with an avatar tile, a caps sender line and a slide-in from the left."
+categories:
+  - getaway
+dependencies:
+  - "cn"
+localRegistryDependencies:
+  - getaway-theme
+files:
+  - path: getaway-alert.tsx
+    type: registry:ui
+    target: "@ui/getaway/alert.tsx"
+---
+
+Defaults to `role="status"`; pass `role="alert"` for messages that must interrupt.
+
+```tsx
+import { GetawayAlert } from "@/components/ui/getaway/alert";
+
+<GetawayAlert title="Lou" avatar="LZ" meta="now">Car's out back. Keys under the mat.</GetawayAlert>
+<GetawayAlert variant="success" title="Harbor Savings">Deposit received: $12,000.</GetawayAlert>
+```

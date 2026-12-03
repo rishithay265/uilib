@@ -1,0 +1,29 @@
+---
+name: grimoire-progress
+type: registry:ui
+title: "Grimoire Progress"
+description: "A resource vial in a gilt-capped frame, toned for vitality, aether, stamina or renown."
+categories:
+  - grimoire
+dependencies:
+  - "cn"
+  - "@base-ui/react"
+localRegistryDependencies:
+  - grimoire-theme
+files:
+  - path: grimoire-progress.tsx
+    type: registry:ui
+    target: "@ui/grimoire/progress.tsx"
+---
+
+```tsx
+import { GrimoireProgress } from "@/components/ui/grimoire/progress";
+
+<GrimoireProgress label="Vitality" tone="health" value={72} />
+```
+
+| Prop | Values | Default |
+| --- | --- | --- |
+| `tone` | `health` `mana` `stamina` `experience` | `health` |
+| `label` | `ReactNode` | none |
+| `showValue` | `boolean` | `true` |

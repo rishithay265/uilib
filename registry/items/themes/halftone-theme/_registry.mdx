@@ -1,0 +1,168 @@
+---
+name: halftone-theme
+type: registry:theme
+title: Halftone Theme
+description: Silver-age newsprint tokens. CMYK process inks, ink-line borders, dot-screen shading and two lettering faces.
+categories:
+  - halftone
+dependencies:
+  - "@fontsource/bangers"
+  - "@fontsource-variable/shantell-sans"
+cssVars:
+  theme:
+    font-halftone-display: '"Bangers", "Impact", system-ui, sans-serif'
+    font-halftone-body: '"Shantell Sans Variable", "Comic Sans MS", system-ui, sans-serif'
+    color-halftone-bg: var(--halftone-bg)
+    color-halftone-surface: var(--halftone-surface)
+    color-halftone-surface-2: var(--halftone-surface-2)
+    color-halftone-fg: var(--halftone-fg)
+    color-halftone-muted: var(--halftone-muted)
+    color-halftone-line: var(--halftone-line)
+    color-halftone-accent: var(--halftone-accent)
+    color-halftone-accent-fg: var(--halftone-accent-fg)
+    color-halftone-accent-2: var(--halftone-accent-2)
+    color-halftone-accent-2-fg: var(--halftone-accent-2-fg)
+    color-halftone-danger: var(--halftone-danger)
+    color-halftone-danger-fg: var(--halftone-danger-fg)
+    color-halftone-success: var(--halftone-success)
+    color-halftone-success-fg: var(--halftone-success-fg)
+    color-halftone-focus: var(--halftone-focus)
+    color-halftone-cyan: var(--halftone-cyan)
+    color-halftone-magenta: var(--halftone-magenta)
+    color-halftone-yellow: var(--halftone-yellow)
+    color-halftone-caption: var(--halftone-caption)
+    color-halftone-caption-fg: var(--halftone-caption-fg)
+  light:
+    halftone-bg: "#efe4c8"
+    halftone-surface: "#fff8e8"
+    halftone-surface-2: "#f4e7c2"
+    halftone-fg: "#17120d"
+    halftone-muted: "#5b4f42"
+    halftone-line: "#17120d"
+    halftone-dot: "#17120d"
+    halftone-accent: "#cf2419"
+    halftone-accent-fg: "#fff8e8"
+    halftone-accent-2: "#1d50b8"
+    halftone-accent-2-fg: "#fff8e8"
+    halftone-danger: "#9c0f33"
+    halftone-danger-fg: "#fff8e8"
+    halftone-success: "#106e40"
+    halftone-success-fg: "#fff8e8"
+    halftone-focus: "#1d50b8"
+    halftone-cyan: "#00a3dc"
+    halftone-magenta: "#e2137d"
+    halftone-yellow: "#ffd21a"
+    halftone-caption: "#ffe066"
+    halftone-caption-fg: "#17120d"
+  dark:
+    halftone-bg: "#0f1220"
+    halftone-surface: "#191d31"
+    halftone-surface-2: "#232946"
+    halftone-fg: "#f7efdc"
+    halftone-muted: "#bcb19b"
+    halftone-line: "#f7efdc"
+    halftone-dot: "rgb(247 239 220 / 0.5)"
+    halftone-accent: "#ff4b3e"
+    halftone-accent-fg: "#0f1220"
+    halftone-accent-2: "#6b95ff"
+    halftone-accent-2-fg: "#0f1220"
+    halftone-danger: "#ff6685"
+    halftone-danger-fg: "#0f1220"
+    halftone-success: "#41d690"
+    halftone-success-fg: "#0f1220"
+    halftone-focus: "#ffd84a"
+    halftone-cyan: "#3ccbff"
+    halftone-magenta: "#ff4fa3"
+    halftone-yellow: "#ffd84a"
+    halftone-caption: "#ffd84a"
+    halftone-caption-fg: "#17120d"
+css:
+  '@import "@fontsource/bangers"': {}
+  '@import "@fontsource-variable/shantell-sans/full.css"': {}
+  "@keyframes halftone-pop":
+    "0%":
+      transform: "scale(0.4) rotate(-8deg)"
+      opacity: "0"
+    "60%":
+      transform: "scale(1.12) rotate(3deg)"
+      opacity: "1"
+    "100%":
+      transform: "scale(1) rotate(0deg)"
+  "@keyframes halftone-jolt":
+    "0%, 100%":
+      translate: "0 0"
+    "25%":
+      translate: "-2px 1px"
+    "75%":
+      translate: "2px -1px"
+  "@utility halftone-dots":
+    background-image: "radial-gradient(circle closest-side, var(--halftone-dot-color, var(--halftone-dot)) 62%, transparent 70%), radial-gradient(circle closest-side, var(--halftone-dot-color, var(--halftone-dot)) 62%, transparent 70%)"
+    background-size: "var(--halftone-dot-pitch, 7px) var(--halftone-dot-pitch, 7px)"
+    background-position: "0 0, calc(var(--halftone-dot-pitch, 7px) / 2) calc(var(--halftone-dot-pitch, 7px) / 2)"
+  "@utility halftone-drop":
+    position: relative
+    isolation: isolate
+    background: transparent
+    "&::before":
+      content: '""'
+      position: absolute
+      inset: "calc(var(--halftone-border, 3px) * -1)"
+      z-index: "-1"
+      border-radius: inherit
+      pointer-events: none
+      translate: "var(--halftone-drop, 7px) var(--halftone-drop, 7px)"
+      transition: translate 120ms ease-out
+      background-image: "radial-gradient(circle closest-side, var(--halftone-dot) 62%, transparent 70%), radial-gradient(circle closest-side, var(--halftone-dot) 62%, transparent 70%)"
+      background-size: "6px 6px"
+      background-position: "0 0, 3px 3px"
+    "&::after":
+      content: '""'
+      position: absolute
+      inset: "0"
+      z-index: "-1"
+      border-radius: inherit
+      pointer-events: none
+      background-color: "var(--halftone-fill, var(--halftone-surface))"
+      background-image: "var(--halftone-fill-image, none)"
+      transition: background-color 120ms ease-out
+  "@utility halftone-misprint":
+    text-shadow: "-0.06em 0.03em 0 var(--halftone-cyan), 0.05em -0.02em 0 var(--halftone-magenta)"
+  "@utility halftone-lettering":
+    font-family: var(--font-halftone-body)
+    font-variation-settings: '"INFM" 60, "BNCE" 35'
+    text-transform: uppercase
+    letter-spacing: "0.02em"
+  "@utility halftone-speedlines":
+    background-image: "repeating-conic-gradient(from 0deg at 50% 50%, var(--halftone-line) 0deg 2deg, transparent 2deg 11deg)"
+  "@layer base":
+    "@media (prefers-reduced-motion: reduce)":
+      "[data-halftone-motion]":
+        animation: none !important
+        transition: none !important
+---
+
+The token layer for every `halftone-*` component. Install it once; each component already lists it as
+a dependency, so the CLI pulls it in automatically.
+
+It adds:
+
+- **Ink roles** as Tailwind colors: `bg-halftone-surface`, `text-halftone-fg`, `border-halftone-line`, plus the
+  raw process inks `halftone-cyan`, `halftone-magenta`, `halftone-yellow` and the caption-box yellow.
+- **Two OFL fonts**: Bangers for titles (`font-halftone-display`) and Shantell Sans for balloon lettering
+  (`font-halftone-body`), with its informality and bounce axes switched on by `halftone-lettering`.
+- **Print utilities**: `halftone-dots` (a 45° dot screen), `halftone-drop` (an ink-line box with a dotted
+  drop shadow), `halftone-misprint` (cyan/magenta plate misregistration) and `halftone-speedlines`.
+
+```tsx
+<div className="halftone-dots [--halftone-dot-pitch:10px] text-halftone-fg">
+  <h2 className="font-halftone-display text-5xl halftone-misprint">MEANWHILE...</h2>
+</div>
+```
+
+`halftone-drop` paints the fill through `--halftone-fill`, so set it instead of a background color:
+
+```tsx
+<div className="halftone-drop border-3 border-halftone-line [--halftone-fill:var(--halftone-yellow)]">
+  POW!
+</div>
+```

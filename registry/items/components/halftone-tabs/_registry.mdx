@@ -1,0 +1,37 @@
+---
+name: halftone-tabs
+type: registry:ui
+title: "Halftone Tabs"
+description: "Tabs as a row of caption boxes over a single panel; the active tab turns yellow and rises."
+categories:
+  - halftone
+dependencies:
+  - "cn"
+  - "@base-ui/react"
+localRegistryDependencies:
+  - halftone-theme
+files:
+  - path: halftone-tabs.tsx
+    type: registry:ui
+    target: "@ui/halftone/tabs.tsx"
+---
+
+Arrow keys move between tabs (Base UI Tabs).
+
+```tsx
+import {
+  HalftoneTabs,
+  HalftoneTabsList,
+  HalftoneTabsPanel,
+  HalftoneTabsTab,
+} from "@/components/ui/halftone/tabs";
+
+<HalftoneTabs defaultValue="origin">
+  <HalftoneTabsList>
+    <HalftoneTabsTab value="origin">Origin</HalftoneTabsTab>
+    <HalftoneTabsTab value="powers">Powers</HalftoneTabsTab>
+  </HalftoneTabsList>
+  <HalftoneTabsPanel value="origin">…</HalftoneTabsPanel>
+  <HalftoneTabsPanel value="powers">…</HalftoneTabsPanel>
+</HalftoneTabs>
+```

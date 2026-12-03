@@ -1,0 +1,32 @@
+---
+name: cathode-tabs
+type: registry:ui
+title: "Cathode Tabs"
+description: "A function-key bar; the active tab turns inverse video above a phosphor screen panel."
+categories:
+  - cathode
+dependencies:
+  - "cn"
+  - "@base-ui/react"
+localRegistryDependencies:
+  - cathode-theme
+files:
+  - path: cathode-tabs.tsx
+    type: registry:ui
+    target: "@ui/cathode/tabs.tsx"
+---
+
+`fkey` prints a legend such as `F1` before the label. It is decorative; arrow keys move between tabs.
+
+```tsx
+import { CathodeTabs, CathodeTabsList, CathodeTabsPanel, CathodeTabsTab } from "@/components/ui/cathode/tabs";
+
+<CathodeTabs defaultValue="status">
+  <CathodeTabsList>
+    <CathodeTabsTab value="status" fkey="F1">Status</CathodeTabsTab>
+    <CathodeTabsTab value="crew" fkey="F2">Crew</CathodeTabsTab>
+  </CathodeTabsList>
+  <CathodeTabsPanel value="status">…</CathodeTabsPanel>
+  <CathodeTabsPanel value="crew">…</CathodeTabsPanel>
+</CathodeTabs>
+```

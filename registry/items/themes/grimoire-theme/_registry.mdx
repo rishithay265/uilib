@@ -1,0 +1,159 @@
+---
+name: grimoire-theme
+type: registry:theme
+title: Grimoire Theme
+description: High-fantasy RPG tokens. Vellum and iron-gall ink by day, crypt stone and candle-gold by night, a five-tier loot rarity scale and inscribed capitals.
+categories:
+  - grimoire
+dependencies:
+  - "@fontsource-variable/cinzel"
+  - "@fontsource-variable/eb-garamond"
+cssVars:
+  theme:
+    font-grimoire-display: '"Cinzel Variable", "Trajan Pro", Georgia, serif'
+    font-grimoire-body: '"EB Garamond Variable", Garamond, Georgia, serif'
+    color-grimoire-bg: var(--grimoire-bg)
+    color-grimoire-surface: var(--grimoire-surface)
+    color-grimoire-surface-2: var(--grimoire-surface-2)
+    color-grimoire-fg: var(--grimoire-fg)
+    color-grimoire-muted: var(--grimoire-muted)
+    color-grimoire-line: var(--grimoire-line)
+    color-grimoire-gold: var(--grimoire-gold)
+    color-grimoire-gold-bright: var(--grimoire-gold-bright)
+    color-grimoire-accent: var(--grimoire-accent)
+    color-grimoire-accent-fg: var(--grimoire-accent-fg)
+    color-grimoire-accent-2: var(--grimoire-accent-2)
+    color-grimoire-accent-2-fg: var(--grimoire-accent-2-fg)
+    color-grimoire-danger: var(--grimoire-danger)
+    color-grimoire-danger-fg: var(--grimoire-danger-fg)
+    color-grimoire-success: var(--grimoire-success)
+    color-grimoire-success-fg: var(--grimoire-success-fg)
+    color-grimoire-focus: var(--grimoire-focus)
+    color-grimoire-rubric: var(--grimoire-rubric)
+    color-grimoire-common: var(--grimoire-common)
+    color-grimoire-uncommon: var(--grimoire-uncommon)
+    color-grimoire-rare: var(--grimoire-rare)
+    color-grimoire-epic: var(--grimoire-epic)
+    color-grimoire-legendary: var(--grimoire-legendary)
+    color-grimoire-health: var(--grimoire-health)
+    color-grimoire-mana: var(--grimoire-mana)
+    color-grimoire-stamina: var(--grimoire-stamina)
+  light:
+    grimoire-bg: "#e6d5ae"
+    grimoire-surface: "#f3e7cb"
+    grimoire-surface-2: "#e6d3a3"
+    grimoire-fg: "#2a1b0f"
+    grimoire-muted: "#634a2f"
+    grimoire-line: "#86663a"
+    grimoire-gold: "#9c7019"
+    grimoire-gold-bright: "#e4bd5f"
+    grimoire-accent: "#3b2314"
+    grimoire-accent-fg: "#f1d792"
+    grimoire-accent-2: "#284888"
+    grimoire-accent-2-fg: "#f3e7cb"
+    grimoire-danger: "#8a2216"
+    grimoire-danger-fg: "#f3e7cb"
+    grimoire-success: "#2c654a"
+    grimoire-success-fg: "#f3e7cb"
+    grimoire-focus: "#284888"
+    grimoire-rubric: "#8a2216"
+    grimoire-common: "#5a5650"
+    grimoire-uncommon: "#1d6e2f"
+    grimoire-rare: "#1c58ad"
+    grimoire-epic: "#73309f"
+    grimoire-legendary: "#a24d00"
+    grimoire-health: "#a12a1e"
+    grimoire-mana: "#2a4fa8"
+    grimoire-stamina: "#3f7a2a"
+    grimoire-stain: "rgb(120 80 30 / 0.12)"
+    grimoire-shadow: "rgb(60 35 10 / 0.28)"
+  dark:
+    grimoire-bg: "#110f0c"
+    grimoire-surface: "#1b1712"
+    grimoire-surface-2: "#272119"
+    grimoire-fg: "#ece1c8"
+    grimoire-muted: "#ab9b7d"
+    grimoire-line: "#7f6641"
+    grimoire-gold: "#d8ad50"
+    grimoire-gold-bright: "#f6dc8f"
+    grimoire-accent: "#d2a44a"
+    grimoire-accent-fg: "#1a120a"
+    grimoire-accent-2: "#86a6ff"
+    grimoire-accent-2-fg: "#110f0c"
+    grimoire-danger: "#e8664f"
+    grimoire-danger-fg: "#110f0c"
+    grimoire-success: "#71c79d"
+    grimoire-success-fg: "#110f0c"
+    grimoire-focus: "#f6dc8f"
+    grimoire-rubric: "#e8664f"
+    grimoire-common: "#b8b3aa"
+    grimoire-uncommon: "#5fd270"
+    grimoire-rare: "#5ca5ff"
+    grimoire-epic: "#c08bff"
+    grimoire-legendary: "#ffa23a"
+    grimoire-health: "#e0483a"
+    grimoire-mana: "#4d82ff"
+    grimoire-stamina: "#7fc24e"
+    grimoire-stain: "rgb(255 200 120 / 0.04)"
+    grimoire-shadow: "rgb(0 0 0 / 0.55)"
+css:
+  '@import "@fontsource-variable/cinzel"': {}
+  '@import "@fontsource-variable/eb-garamond"': {}
+  '@import "@fontsource-variable/eb-garamond/wght-italic.css"': {}
+  "@keyframes grimoire-shimmer":
+    from:
+      background-position: "-160% 0"
+    to:
+      background-position: "260% 0"
+  "@keyframes grimoire-ember":
+    "0%, 100%":
+      box-shadow: "0 0 0 1px var(--grimoire-gold), 0 0 10px -2px var(--grimoire-gold)"
+    "50%":
+      box-shadow: "0 0 0 1px var(--grimoire-gold-bright), 0 0 18px 0 var(--grimoire-gold)"
+  "@utility grimoire-parchment":
+    background-color: var(--grimoire-surface)
+    background-image: "radial-gradient(120% 80% at 12% 0%, var(--grimoire-stain), transparent 60%), radial-gradient(90% 70% at 100% 100%, var(--grimoire-stain), transparent 55%), radial-gradient(60% 40% at 70% 20%, var(--grimoire-stain), transparent 70%)"
+  "@utility grimoire-frame":
+    border: "1px solid var(--grimoire-gold)"
+    box-shadow: "inset 0 0 0 3px var(--grimoire-surface), inset 0 0 0 4px var(--grimoire-line), 0 10px 30px -12px var(--grimoire-shadow)"
+  "@utility grimoire-gilt":
+    background-image: "linear-gradient(180deg, var(--grimoire-gold-bright), var(--grimoire-gold) 55%, color-mix(in oklab, var(--grimoire-gold) 70%, black))"
+  "@utility grimoire-engrave":
+    text-shadow: "0 1px 0 color-mix(in oklab, var(--grimoire-surface) 60%, transparent)"
+  "@utility grimoire-dropcap":
+    "&::first-letter":
+      float: left
+      font-family: var(--font-grimoire-display)
+      font-weight: "700"
+      font-size: "3.4em"
+      line-height: "0.82"
+      padding: "0.06em 0.1em 0 0"
+      color: var(--grimoire-rubric)
+  "@utility grimoire-smallcaps":
+    font-family: var(--font-grimoire-display)
+    font-variant-caps: small-caps
+    letter-spacing: "0.08em"
+  "@layer base":
+    "@media (prefers-reduced-motion: reduce)":
+      "[data-grimoire-motion]":
+        animation: none !important
+        transition: none !important
+---
+
+The token layer for every `grimoire-*` component. Each component lists it as a dependency.
+
+- **Manuscript roles**: `grimoire-fg` is iron-gall ink, `grimoire-rubric` is the red used for initials and
+  warnings, and `grimoire-gold` is the gilding on every frame.
+- **Loot rarity scale**: `grimoire-common`, `-uncommon`, `-rare`, `-epic`, `-legendary`. Every tier is
+  contrast-checked as text on the surface in both modes.
+- **Vitals**: `grimoire-health`, `-mana`, `-stamina` for resource bars.
+- **Two OFL fonts**: Cinzel (`font-grimoire-display`), modelled on Roman inscriptional capitals, and EB Garamond
+  (`font-grimoire-body`) for running text.
+- **Utilities**: `grimoire-parchment` (stained vellum), `grimoire-frame` (gilt double rule), `grimoire-gilt`
+  (gold-leaf gradient), `grimoire-dropcap` (rubricated initial) and `grimoire-smallcaps`.
+
+```tsx
+<article className="grimoire-parchment grimoire-frame p-6 font-grimoire-body text-grimoire-fg">
+  <p className="grimoire-dropcap">In the third age the roads closed, and the wardens kept the passes.</p>
+</article>
+```

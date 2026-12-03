@@ -1,0 +1,34 @@
+---
+name: cathode-field
+type: registry:ui
+title: "Cathode Field"
+description: "Command-line entry parts: a > prompt, a dashed baseline that goes solid on focus, a block caret and ERR: messages."
+categories:
+  - cathode
+dependencies:
+  - "cn"
+  - "@base-ui/react"
+localRegistryDependencies:
+  - cathode-theme
+files:
+  - path: cathode-field.tsx
+    type: registry:ui
+    target: "@ui/cathode/field.tsx"
+---
+
+Built on Base UI Field. The block caret uses `caret-shape: block` where the browser supports it and falls back to a bar elsewhere.
+
+```tsx
+import {
+  CathodeField,
+  CathodeFieldDescription,
+  CathodeFieldLabel,
+  CathodeInput,
+} from "@/components/ui/cathode/field";
+
+<CathodeField>
+  <CathodeFieldLabel>User.ID</CathodeFieldLabel>
+  <CathodeInput placeholder="hale-07" autoComplete="username" />
+  <CathodeFieldDescription>Crew roster designation</CathodeFieldDescription>
+</CathodeField>
+```

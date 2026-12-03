@@ -1,0 +1,25 @@
+---
+name: cathode-alert
+type: registry:ui
+title: "Cathode Alert"
+description: "A system log entry with a gutter timestamp, a severity code (>>, !!, OK) and a message. Alarms blink."
+categories:
+  - cathode
+dependencies:
+  - "cn"
+localRegistryDependencies:
+  - cathode-theme
+files:
+  - path: cathode-alert.tsx
+    type: registry:ui
+    target: "@ui/cathode/alert.tsx"
+---
+
+Defaults to `role="status"`; pass `role="alert"` for alarms.
+
+```tsx
+import { CathodeAlert } from "@/components/ui/cathode/alert";
+
+<CathodeAlert stamp="03:14:07" title="Course corrected">Burn complete. Delta-v nominal.</CathodeAlert>
+<CathodeAlert variant="danger" role="alert" stamp="03:15:22" title="Hull breach">Deck C sealed.</CathodeAlert>
+```

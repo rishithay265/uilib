@@ -32,13 +32,16 @@ type RegistryNavigationItem = {
   description: string;
   sectionId: RegistrySectionId;
   routePath: string;
+  group?: string;
 };
 
 type DocsNavigationEntry = DocsNavigationItem & {
   kind: "docs";
 };
 
-type RegistryNavigationSourceItem = (typeof registryNavigationItems)[number];
+type RegistryNavigationSourceItem = Omit<(typeof registryNavigationItems)[number], "group"> & {
+  group?: string;
+};
 
 export type SiteNavigationItem = RegistryNavigationItem | DocsNavigationEntry;
 
@@ -193,5 +196,6 @@ function toRegistryNavigationItem(item: RegistryNavigationSourceItem): RegistryN
     description: item.description,
     sectionId: getRegistrySectionIdForType(item.type),
     routePath: getRegistryItemRoutePath(item),
+    ...(item.group ? { group: item.group } : {}),
   };
 }

@@ -1,0 +1,40 @@
+---
+name: halftone-dialog
+type: registry:ui
+title: "Halftone Dialog"
+description: "A splash-panel modal that slams in over radiating speed lines, with a sticker close button."
+categories:
+  - halftone
+dependencies:
+  - "cn"
+  - "@base-ui/react"
+localRegistryDependencies:
+  - halftone-theme
+files:
+  - path: halftone-dialog.tsx
+    type: registry:ui
+    target: "@ui/halftone/dialog.tsx"
+---
+
+Focus is trapped and restored, and `Escape` closes it (Base UI Dialog). The slam-in animation is removed under `prefers-reduced-motion`.
+
+```tsx
+import {
+  HalftoneDialog,
+  HalftoneDialogContent,
+  HalftoneDialogDescription,
+  HalftoneDialogFooter,
+  HalftoneDialogTitle,
+  HalftoneDialogTrigger,
+} from "@/components/ui/halftone/dialog";
+import { HalftoneButton } from "@/components/ui/halftone/button";
+
+<HalftoneDialog>
+  <HalftoneDialogTrigger render={<HalftoneButton />}>Open</HalftoneDialogTrigger>
+  <HalftoneDialogContent>
+    <HalftoneDialogTitle>To be continued!</HalftoneDialogTitle>
+    <HalftoneDialogDescription>…</HalftoneDialogDescription>
+    <HalftoneDialogFooter>…</HalftoneDialogFooter>
+  </HalftoneDialogContent>
+</HalftoneDialog>
+```

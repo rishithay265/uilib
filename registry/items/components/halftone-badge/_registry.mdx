@@ -1,0 +1,29 @@
+---
+name: halftone-badge
+type: registry:ui
+title: "Halftone Badge"
+description: "A cover-sticker label in flat process colour, set a few degrees off the grid like a price box."
+categories:
+  - halftone
+dependencies:
+  - "cn"
+localRegistryDependencies:
+  - halftone-theme
+files:
+  - path: halftone-badge.tsx
+    type: registry:ui
+    target: "@ui/halftone/badge.tsx"
+---
+
+```tsx
+import { HalftoneBadge } from "@/components/ui/halftone/badge";
+
+<HalftoneBadge>New!</HalftoneBadge>
+<HalftoneBadge variant="secondary" tilt="right">Variant cover</HalftoneBadge>
+<HalftoneBadge variant="outline" tilt="none">Vol. 2</HalftoneBadge>
+```
+
+| Prop | Values | Default |
+| --- | --- | --- |
+| `variant` | `default` `secondary` `outline` `danger` `success` | `default` |
+| `tilt` | `left` `right` `none` | `left` |

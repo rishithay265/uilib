@@ -1,0 +1,27 @@
+---
+name: grimoire-switch
+type: registry:ui
+title: "Grimoire Switch"
+description: "A brass lever in an engraved slot whose struck-coin thumb shows a moon when off and a sun when on."
+categories:
+  - grimoire
+dependencies:
+  - "cn"
+  - "@base-ui/react"
+localRegistryDependencies:
+  - grimoire-theme
+files:
+  - path: grimoire-switch.tsx
+    type: registry:ui
+    target: "@ui/grimoire/switch.tsx"
+---
+
+```tsx
+import { GrimoireSwitch } from "@/components/ui/grimoire/switch";
+
+<label>
+  Torchlight <GrimoireSwitch defaultChecked />
+</label>
+```
+
+Accepts every Base UI `Switch.Root` prop.

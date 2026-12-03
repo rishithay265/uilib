@@ -9,11 +9,36 @@ import rsc from "@vitejs/plugin-rsc";
 import { nitro } from "nitro/vite";
 import remarkFrontmatter from "remark-frontmatter";
 import remarkGfm from "remark-gfm";
+import type { Plugin } from "vite";
 import { defineConfig } from "vite-plus";
 
 import { getPrerenderPages } from "./src/lib/prerender-pages.ts";
+import {
+  isRegistryThemeSourcePath,
+  syncRegistryThemeCss,
+} from "./src/lib/registry/theme-css.node.ts";
 import { shouldExcludeFromSitemap } from "./src/lib/seo.ts";
 import { siteConfig } from "./src/lib/site-config.ts";
+
+const projectRoot = import.meta.dirname;
+
+// Theme tokens live in registry/items/themes/**/_registry.mdx (the same data the
+// shadcn CLI installs). Mirror them into the docs app stylesheet before Tailwind runs.
+syncRegistryThemeCss(projectRoot);
+
+function registryThemeCss(): Plugin {
+  return {
+    name: "registry-theme-css",
+    buildStart() {
+      syncRegistryThemeCss(projectRoot);
+    },
+    watchChange(id) {
+      if (isRegistryThemeSourcePath(projectRoot, id)) {
+        syncRegistryThemeCss(projectRoot);
+      }
+    },
+  };
+}
 
 const config = defineConfig({
   run: {
@@ -85,6 +110,11 @@ const config = defineConfig({
       "typescript/require-await": "error",
       "unicorn/no-new-buffer": "error",
       "jsx-a11y/anchor-has-content": "off",
+      // Base UI checkboxes and switches render a labelable control inside a wrapping <label>.
+      "jsx-a11y/label-has-associated-control": [
+        "error",
+        { controlComponents: ["*Checkbox", "*Switch"] },
+      ],
       "react/react-in-jsx-scope": "off",
     },
     overrides: [
@@ -159,6 +189,7 @@ const config = defineConfig({
     ],
   },
   plugins: [
+    registryThemeCss(),
     devtools(),
     contentCollections(),
     createMdx({

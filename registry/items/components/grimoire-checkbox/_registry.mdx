@@ -1,0 +1,27 @@
+---
+name: grimoire-checkbox
+type: registry:ui
+title: "Grimoire Checkbox"
+description: "A gilt lozenge setting that holds a cut lapis gem when checked and a bar when indeterminate."
+categories:
+  - grimoire
+dependencies:
+  - "cn"
+  - "@base-ui/react"
+localRegistryDependencies:
+  - grimoire-theme
+files:
+  - path: grimoire-checkbox.tsx
+    type: registry:ui
+    target: "@ui/grimoire/checkbox.tsx"
+---
+
+```tsx
+import { GrimoireCheckbox } from "@/components/ui/grimoire/checkbox";
+
+<label>
+  <GrimoireCheckbox defaultChecked /> Speak with the ferryman
+</label>
+```
+
+Accepts every Base UI `Checkbox.Root` prop, including `indeterminate`.

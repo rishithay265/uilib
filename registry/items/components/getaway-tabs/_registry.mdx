@@ -1,0 +1,30 @@
+---
+name: getaway-tabs
+type: registry:ui
+title: "Getaway Tabs"
+description: "A pause-menu tab strip of glass slats; the live tab inverts with a neon underline."
+categories:
+  - getaway
+dependencies:
+  - "cn"
+  - "@base-ui/react"
+localRegistryDependencies:
+  - getaway-theme
+files:
+  - path: getaway-tabs.tsx
+    type: registry:ui
+    target: "@ui/getaway/tabs.tsx"
+---
+
+```tsx
+import { GetawayTabs, GetawayTabsList, GetawayTabsPanel, GetawayTabsTab } from "@/components/ui/getaway/tabs";
+
+<GetawayTabs defaultValue="map">
+  <GetawayTabsList>
+    <GetawayTabsTab value="map">Map</GetawayTabsTab>
+    <GetawayTabsTab value="brief">Brief</GetawayTabsTab>
+    <GetawayTabsTab value="stats">Stats</GetawayTabsTab>
+  </GetawayTabsList>
+  <GetawayTabsPanel value="map">…</GetawayTabsPanel>
+</GetawayTabs>
+```

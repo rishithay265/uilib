@@ -1,0 +1,40 @@
+---
+name: halftone-card
+type: registry:ui
+title: "Halftone Card"
+description: "A comic panel with an ink border, paper fill, dotted drop shadow and an optional yellow narration caption."
+categories:
+  - halftone
+dependencies:
+  - "cn"
+localRegistryDependencies:
+  - halftone-theme
+files:
+  - path: halftone-card.tsx
+    type: registry:ui
+    target: "@ui/halftone/card.tsx"
+---
+
+`HalftoneCardCaption` hangs off the top-left border like a narration box, so put it first. Use `shaded` for a cyan dot-screen fill and `tilt` for pasted-up layouts.
+
+```tsx
+import {
+  HalftoneCard,
+  HalftoneCardCaption,
+  HalftoneCardContent,
+  HalftoneCardDescription,
+  HalftoneCardFooter,
+  HalftoneCardHeader,
+  HalftoneCardTitle,
+} from "@/components/ui/halftone/card";
+
+<HalftoneCard tilt="left">
+  <HalftoneCardCaption>Meanwhile, at headquarters…</HalftoneCardCaption>
+  <HalftoneCardHeader>
+    <HalftoneCardTitle>Mission briefing</HalftoneCardTitle>
+    <HalftoneCardDescription>Three agents. One clock.</HalftoneCardDescription>
+  </HalftoneCardHeader>
+  <HalftoneCardContent>…</HalftoneCardContent>
+  <HalftoneCardFooter>…</HalftoneCardFooter>
+</HalftoneCard>
+```

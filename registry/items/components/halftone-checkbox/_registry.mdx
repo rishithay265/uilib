@@ -1,0 +1,28 @@
+---
+name: halftone-checkbox
+type: registry:ui
+title: "Halftone Checkbox"
+description: "A hand-inked ballot box whose red brush-stroke check draws itself in."
+categories:
+  - halftone
+dependencies:
+  - "cn"
+  - "@base-ui/react"
+localRegistryDependencies:
+  - halftone-theme
+files:
+  - path: halftone-checkbox.tsx
+    type: registry:ui
+    target: "@ui/halftone/checkbox.tsx"
+---
+
+Supports `checked`, `defaultChecked`, `indeterminate` and `onCheckedChange` from Base UI Checkbox.
+
+```tsx
+import { HalftoneCheckbox } from "@/components/ui/halftone/checkbox";
+
+<label className="flex items-center gap-3">
+  <HalftoneCheckbox defaultChecked />
+  Collect every variant cover
+</label>
+```

@@ -1,0 +1,29 @@
+---
+name: grimoire-badge
+type: registry:ui
+title: "Grimoire Badge"
+description: "A swallowtail ribbon in small capitals, with the five loot-rarity tiers alongside the shared variants."
+categories:
+  - grimoire
+dependencies:
+  - "cn"
+localRegistryDependencies:
+  - grimoire-theme
+files:
+  - path: grimoire-badge.tsx
+    type: registry:ui
+    target: "@ui/grimoire/badge.tsx"
+---
+
+```tsx
+import { GrimoireBadge } from "@/components/ui/grimoire/badge";
+
+<GrimoireBadge>Main quest</GrimoireBadge>
+<GrimoireBadge variant="legendary">Legendary</GrimoireBadge>
+```
+
+| Prop | Values | Default |
+| --- | --- | --- |
+| `variant` | `default` `secondary` `outline` `danger` `success` `common` `uncommon` `rare` `epic` `legendary` | `default` |
+
+Rarity is also spelled out in the label, so it never relies on colour alone.

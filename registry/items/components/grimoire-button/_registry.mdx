@@ -1,0 +1,32 @@
+---
+name: grimoire-button
+type: registry:ui
+title: "Grimoire Button"
+description: "An engraved plaque: bevelled corners, Roman capitals between gilt lozenges, and an ember glow on hover."
+categories:
+  - grimoire
+dependencies:
+  - "cn"
+localRegistryDependencies:
+  - grimoire-theme
+files:
+  - path: grimoire-button.tsx
+    type: registry:ui
+    target: "@ui/grimoire/button.tsx"
+---
+
+Bevelled corners use the CSS `corner-shape` property and fall back to softly rounded ones in browsers without it. The ember glow only runs when motion is allowed.
+
+```tsx
+import { GrimoireButton } from "@/components/ui/grimoire/button";
+
+<GrimoireButton>Embark</GrimoireButton>
+<GrimoireButton variant="secondary">Consult map</GrimoireButton>
+<GrimoireButton variant="ghost">Rest</GrimoireButton>
+<GrimoireButton variant="danger">Forsake</GrimoireButton>
+```
+
+| Prop | Values | Default |
+| --- | --- | --- |
+| `variant` | `primary` `secondary` `ghost` `danger` | `primary` |
+| `size` | `sm` `md` `lg` `icon` | `md` |

@@ -1,0 +1,35 @@
+---
+name: grimoire-tabs
+type: registry:ui
+title: "Grimoire Tabs"
+description: "Chapter headings on a gilt rule, with a rubric bookmark ribbon hanging from the open chapter."
+categories:
+  - grimoire
+dependencies:
+  - "cn"
+  - "@base-ui/react"
+localRegistryDependencies:
+  - grimoire-theme
+files:
+  - path: grimoire-tabs.tsx
+    type: registry:ui
+    target: "@ui/grimoire/tabs.tsx"
+---
+
+```tsx
+import {
+  GrimoireTabs,
+  GrimoireTabsList,
+  GrimoireTabsPanel,
+  GrimoireTabsTab,
+} from "@/components/ui/grimoire/tabs";
+
+<GrimoireTabs defaultValue="lore">
+  <GrimoireTabsList>
+    <GrimoireTabsTab value="lore">Lore</GrimoireTabsTab>
+    <GrimoireTabsTab value="atlas">Atlas</GrimoireTabsTab>
+  </GrimoireTabsList>
+  <GrimoireTabsPanel value="lore">…</GrimoireTabsPanel>
+  <GrimoireTabsPanel value="atlas">…</GrimoireTabsPanel>
+</GrimoireTabs>
+```

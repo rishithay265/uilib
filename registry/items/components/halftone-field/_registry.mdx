@@ -1,0 +1,36 @@
+---
+name: halftone-field
+type: registry:ui
+title: "Halftone Field"
+description: "Label, input, textarea, hint and error parts drawn as inked balloons that lift onto a dot shadow when focused."
+categories:
+  - halftone
+dependencies:
+  - "cn"
+  - "@base-ui/react"
+localRegistryDependencies:
+  - halftone-theme
+files:
+  - path: halftone-field.tsx
+    type: registry:ui
+    target: "@ui/halftone/field.tsx"
+---
+
+Built on Base UI Field, so the label, description and error are wired to the control with the right `id` and `aria-*` attributes automatically.
+
+```tsx
+import {
+  HalftoneField,
+  HalftoneFieldDescription,
+  HalftoneFieldError,
+  HalftoneFieldLabel,
+  HalftoneInput,
+} from "@/components/ui/halftone/field";
+
+<HalftoneField>
+  <HalftoneFieldLabel>Secret identity</HalftoneFieldLabel>
+  <HalftoneInput placeholder="Who are you really?" required />
+  <HalftoneFieldDescription>Only the editor will see this.</HalftoneFieldDescription>
+  <HalftoneFieldError>Every hero needs a name!</HalftoneFieldError>
+</HalftoneField>
+```

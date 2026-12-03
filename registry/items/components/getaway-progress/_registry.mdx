@@ -1,0 +1,25 @@
+---
+name: getaway-progress
+type: registry:ui
+title: "Getaway Progress"
+description: "A segmented HUD vitals bar in health, armor, cash or neon, with a headline numeric readout."
+categories:
+  - getaway
+dependencies:
+  - "cn"
+  - "@base-ui/react"
+localRegistryDependencies:
+  - getaway-theme
+files:
+  - path: getaway-progress.tsx
+    type: registry:ui
+    target: "@ui/getaway/progress.tsx"
+---
+
+```tsx
+import { GetawayProgress } from "@/components/ui/getaway/progress";
+
+<GetawayProgress label="Health" value={82} tone="health" />
+<GetawayProgress label="Armor" value={40} tone="armor" />
+<GetawayProgress label="Upload" value={64} tone="accent" segments={1} />
+```

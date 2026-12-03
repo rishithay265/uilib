@@ -1,0 +1,31 @@
+---
+name: grimoire-alert
+type: registry:ui
+title: "Grimoire Alert"
+description: "A herald's notice: a sigil set in a gilt lozenge beside a titled message on vellum."
+categories:
+  - grimoire
+dependencies:
+  - "cn"
+localRegistryDependencies:
+  - grimoire-theme
+files:
+  - path: grimoire-alert.tsx
+    type: registry:ui
+    target: "@ui/grimoire/alert.tsx"
+---
+
+```tsx
+import { GrimoireAlert } from "@/components/ui/grimoire/alert";
+
+<GrimoireAlert title="New quest">The ferryman will speak with you at dusk.</GrimoireAlert>
+<GrimoireAlert variant="danger" role="alert" title="Cursed item">…</GrimoireAlert>
+```
+
+| Prop | Values | Default |
+| --- | --- | --- |
+| `variant` | `default` `danger` `success` | `default` |
+| `title` | `ReactNode` | none |
+| `role` | `status` `alert` `note` | `status` |
+
+Each variant has its own sigil (✦ ✠ ❖) so the meaning survives without colour.

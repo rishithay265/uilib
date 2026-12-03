@@ -1,0 +1,43 @@
+---
+name: getaway-dialog
+type: registry:ui
+title: "Getaway Dialog"
+description: "A letterboxed alert band that opens across the middle of a dimmed screen, ruled in the sunset gradient."
+categories:
+  - getaway
+dependencies:
+  - "cn"
+  - "@base-ui/react"
+localRegistryDependencies:
+  - getaway-theme
+files:
+  - path: getaway-dialog.tsx
+    type: registry:ui
+    target: "@ui/getaway/dialog.tsx"
+---
+
+Focus is trapped and restored, and `Escape` closes it (Base UI Dialog).
+
+```tsx
+import {
+  GetawayDialog,
+  GetawayDialogClose,
+  GetawayDialogContent,
+  GetawayDialogDescription,
+  GetawayDialogFooter,
+  GetawayDialogTitle,
+  GetawayDialogTrigger,
+} from "@/components/ui/getaway/dialog";
+import { GetawayButton } from "@/components/ui/getaway/button";
+
+<GetawayDialog>
+  <GetawayDialogTrigger render={<GetawayButton />}>Quit job</GetawayDialogTrigger>
+  <GetawayDialogContent>
+    <GetawayDialogTitle>Alert</GetawayDialogTitle>
+    <GetawayDialogDescription>Progress since the last checkpoint will be lost.</GetawayDialogDescription>
+    <GetawayDialogFooter>
+      <GetawayDialogClose render={<GetawayButton hint="↵" />}>Confirm</GetawayDialogClose>
+    </GetawayDialogFooter>
+  </GetawayDialogContent>
+</GetawayDialog>
+```

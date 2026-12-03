@@ -1,0 +1,33 @@
+---
+name: getaway-button
+type: registry:ui
+title: "Getaway Button"
+description: "A pause-menu action: the highlighted row inverted with a neon stripe, plus an optional keycap prompt."
+categories:
+  - getaway
+dependencies:
+  - "cn"
+localRegistryDependencies:
+  - getaway-theme
+files:
+  - path: getaway-button.tsx
+    type: registry:ui
+    target: "@ui/getaway/button.tsx"
+---
+
+`hint` adds a decorative keycap before the label. It is hidden from assistive tech, so wire real shortcuts separately if you advertise them.
+
+```tsx
+import { GetawayButton } from "@/components/ui/getaway/button";
+
+<GetawayButton hint="E">Start job</GetawayButton>
+<GetawayButton variant="secondary">Call a ride</GetawayButton>
+<GetawayButton variant="ghost">Back</GetawayButton>
+<GetawayButton variant="danger" hint="X">Abort</GetawayButton>
+```
+
+| Prop | Values | Default |
+| --- | --- | --- |
+| `variant` | `primary` `secondary` `ghost` `danger` | `primary` |
+| `size` | `sm` `md` `lg` `icon` | `md` |
+| `hint` | `string` | none |

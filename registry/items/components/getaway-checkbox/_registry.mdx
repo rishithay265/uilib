@@ -1,0 +1,26 @@
+---
+name: getaway-checkbox
+type: registry:ui
+title: "Getaway Checkbox"
+description: "A square HUD tick box that floods neon pink with a heavy tick when checked."
+categories:
+  - getaway
+dependencies:
+  - "cn"
+  - "@base-ui/react"
+localRegistryDependencies:
+  - getaway-theme
+files:
+  - path: getaway-checkbox.tsx
+    type: registry:ui
+    target: "@ui/getaway/checkbox.tsx"
+---
+
+```tsx
+import { GetawayCheckbox } from "@/components/ui/getaway/checkbox";
+
+<label className="flex items-center gap-3">
+  <GetawayCheckbox defaultChecked />
+  Lose the tail
+</label>
+```

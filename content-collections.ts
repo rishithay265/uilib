@@ -85,6 +85,7 @@ const registryNavigationItems = defineCollection({
       type: item.type,
       title: item.title ?? getDefaultRegistryTitle(item.name),
       description: item.description ?? "",
+      group: getRegistryItemGroup(item.categories),
     };
   },
 });
@@ -110,6 +111,19 @@ export default defineConfig({
     registryPreviews,
   ],
 });
+
+/** The first category names the theme an item belongs to; it groups the sidebar. */
+function getRegistryItemGroup(categories: readonly string[] | undefined): string | undefined {
+  const category = categories?.[0];
+
+  return category
+    ? category.replace(
+        /(^|-)(\w)/gu,
+        (_match, separator: string, letter: string) =>
+          `${separator ? " " : ""}${letter.toUpperCase()}`,
+      )
+    : undefined;
+}
 
 function getSourcePath(root: string, document: SourceDocument): string {
   return `${root}/${document._meta.filePath}`.replace(/\\/gu, "/");
