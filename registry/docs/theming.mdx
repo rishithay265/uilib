@@ -1,11 +1,64 @@
 ---
 title: Theming
-description: Customize the docs shell and published components with your own design tokens.
-order: 5
+description: How Lore names its tokens, and how to change a theme without forking its components.
+order: 2
+group: Get started
 ---
 
-The docs app uses the local shadcn configuration in `components.json` and the global theme in `src/styles.css`.
+Each theme is a `registry:theme` item. Installing it writes three things into your global CSS: CSS variables for light and dark, Tailwind colour and font tokens that point at those variables, and the theme's keyframes and utilities.
 
-Published registry items are independent from the docs shell. Put installable component source in `registry/items/**`, and include any required CSS, dependencies, or registry dependencies in the item frontmatter.
+## Namespaced tokens
 
-Use semantic tokens such as `background`, `foreground`, `primary`, `muted`, and `border` so installed components remain easy to customize.
+Every variable is prefixed with its theme, so themes never collide with each other or with your own shadcn tokens:
+
+```css
+:root {
+  --grimoire-bg: #e6d5ae;
+  --grimoire-accent: #3b2314;
+}
+.dark {
+  --grimoire-bg: #110f0c;
+  --grimoire-accent: #d2a44a;
+}
+```
+
+Tailwind maps each one to a colour utility, such as `bg-grimoire-bg`, `text-grimoire-accent` or `border-grimoire-line`. Fonts map the same way, to `font-grimoire-display` and `font-grimoire-body`.
+
+## Shared roles
+
+Every theme defines the same core roles, which is what lets the components share one API:
+
+| Role                          | Used for                             |
+| ----------------------------- | ------------------------------------ |
+| `bg`, `surface`, `surface-2`  | Page, raised surface, inset surface  |
+| `fg`, `muted`                 | Body text and secondary text         |
+| `line`                        | Borders and rules                    |
+| `accent`, `accent-fg`         | Primary actions and the text on them |
+| `accent-2`, `accent-2-fg`     | Secondary emphasis                   |
+| `danger`, `success` (+ `-fg`) | Destructive and positive states      |
+| `focus`                       | Focus rings                          |
+
+On top of these, each theme adds roles of its own: Halftone's print plates, Getaway's cash and siren colours, Cathode's scanline and glow, and Grimoire's gilt and rarity tiers.
+
+## Changing a theme
+
+Override variables after the theme's CSS, and every component follows:
+
+```css
+:root {
+  --cathode-fg: #2a3b2a;
+}
+.dark {
+  --cathode-fg: #7dffa1; /* green phosphor instead of amber */
+}
+```
+
+Cathode also ships a ready-made green phosphor. Add `data-phosphor="green"` to any container.
+
+## Contrast is tested
+
+A test runs WCAG 2.2 contrast checks on every theme in both modes. Body text pairs must reach 4.5:1, and focus rings, borders and meter fills must reach 3:1. If you change a token, run the same check on your new values.
+
+## Motion
+
+Theme animations run only when the user allows motion. Every component uses Tailwind's `motion-safe:` variant, and each theme also turns off animation on any element marked `data-<theme>-motion` when `prefers-reduced-motion: reduce` is set. Components that animate a value, such as the cash counter and the terminal, jump straight to the final state instead.

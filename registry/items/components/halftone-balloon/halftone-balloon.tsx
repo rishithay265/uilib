@@ -22,13 +22,32 @@ const cloudBumps = Array.from({ length: 11 }, (_, index) => {
   return { cx, cy, r: index % 2 === 0 ? 21 : 18 };
 });
 
-/** Jagged shout outline: alternating spikes with a little irregularity baked in. */
-const shoutPoints = Array.from({ length: 36 }, (_, index) => {
-  const spike = index % 2 === 0;
-  const wobble = [1, 0.93, 1.05, 0.97, 1.02, 0.95][index % 6] ?? 1;
-  const [x, y] = ellipsePoint(index, 36, (spike ? 99 : 82) * wobble, (spike ? 59 : 46) * wobble);
-  return `${x.toFixed(1)},${y.toFixed(1)}`;
-}).join(" ");
+/** Spike index (of 36, even = spike) that points toward each tail corner. */
+const shoutTailSpike: Record<HalftoneBalloonTail, number> = {
+  "bottom-right": 4,
+  "bottom-left": 14,
+  "top-left": 22,
+  "top-right": 32,
+  none: -1,
+};
+
+/**
+ * Jagged shout outline: alternating spikes with a little irregularity baked in. The spike
+ * nearest the tail corner is drawn long, so the burst points at its speaker.
+ */
+const shoutPoints = (tail: HalftoneBalloonTail) =>
+  Array.from({ length: 36 }, (_, index) => {
+    const spike = index % 2 === 0;
+    const wobble = [1, 0.93, 1.05, 0.97, 1.02, 0.95][index % 6] ?? 1;
+    const reach = index === shoutTailSpike[tail] ? 1.42 : 1;
+    const [x, y] = ellipsePoint(
+      index,
+      36,
+      (spike ? 99 : 82) * wobble * reach,
+      (spike ? 59 : 46) * wobble * reach,
+    );
+    return `${x.toFixed(1)},${y.toFixed(1)}`;
+  }).join(" ");
 
 const tailPosition: Record<Exclude<HalftoneBalloonTail, "none">, string> = {
   "bottom-left": "top-[calc(100%-5px)] left-[18%]",
@@ -44,7 +63,8 @@ function BalloonTail({
   variant: HalftoneBalloonVariant;
   tail: HalftoneBalloonTail;
 }) {
-  if (tail === "none") {
+  // The shout draws its tail as a long spike in the burst itself.
+  if (tail === "none" || variant === "shout") {
     return null;
   }
 
@@ -80,11 +100,7 @@ function BalloonTail({
       className={cn("absolute h-9 w-9 overflow-visible", tailPosition[tail])}
     >
       <path
-        d={
-          variant === "shout"
-            ? "M2 0 L6 14 L0 18 L10 34 L14 18 L22 20 L28 0"
-            : "M2 0 C6 14 4 26 0 34 C12 28 22 16 28 0"
-        }
+        d={"M2 0 C6 14 4 26 0 34 C12 28 22 16 28 0"}
         className={cn(
           "fill-halftone-surface stroke-halftone-line",
           variant === "whisper" && "[stroke-dasharray:6_5]",
@@ -160,7 +176,7 @@ function HalftoneBalloon({
             </>
           ) : (
             <polygon
-              points={shoutPoints}
+              points={shoutPoints(tail)}
               className="fill-halftone-surface stroke-halftone-line"
               strokeWidth="3"
               strokeLinejoin="miter"

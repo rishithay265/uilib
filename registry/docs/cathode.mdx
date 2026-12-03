@@ -1,0 +1,57 @@
+---
+title: Cathode
+description: A retro-futurist ship terminal. One phosphor ink, scanlines, inverse video and brackets.
+order: 7
+group: Themes
+---
+
+Cathode is the computer aboard a working spacecraft in the analogue future that late-1970s science fiction imagined: monochrome CRTs, character-cell layouts, blinking lamps and printouts on fan-fold paper.
+
+```sh
+npx shadcn@latest add @lore/cathode-kit
+```
+
+## Principles
+
+1. **One ink.** A screen has a single phosphor colour. Emphasis comes from inverse video and brightness, never from a second hue. The only exception is the alarm colour.
+2. **Characters, not shapes.** Controls are drawn with type: `[ ]` checkboxes, `>` prompts, `┤ TITLE ├` frames, bracketed buttons and segmented meters.
+3. **State is always printed.** Switches say ON or OFF, alerts carry `>>`, `!!` or `OK`, and lamps have spoken labels. Colour never carries state on its own.
+4. **The glass is visible.** `cathode-screen` adds scanlines, a vignette and bloom in dark mode.
+5. **Paper is the light mode.** In light mode the screen becomes a green-bar printout and the glow switches off.
+
+## Colour
+
+Amber phosphor in dark mode, with an optional green phosphor (`data-phosphor="green"`). In light mode the bands of a line-printer printout replace the screen.
+
+<Swatches
+  theme="cathode"
+  tokens="bg, surface, band, fg, muted, line, accent, accent-2, danger, success"
+/>
+
+## Type
+
+| Role                | Typeface                | Why                                                      |
+| ------------------- | ----------------------- | -------------------------------------------------------- |
+| Labels and readouts | **VT323** (OFL)         | Drawn from the character ROM of a classic video terminal |
+| Running text        | **IBM Plex Mono** (OFL) | A modern monospace that stays readable for long logs     |
+
+## Shape and surface
+
+- Double rules frame panels, and titles sit in the top rule.
+- `cathode-inverse` swaps foreground and background for the active item.
+- `cathode-glow` adds phosphor bloom to text.
+- `cathode-label` sets uppercase, tracked VT323 for labels.
+
+## Motion
+
+Screens power on as a line that expands to fill the glass, the cursor blinks, and terminals type out new lines. Under reduced motion screens appear at once, lamps hold steady and terminals print instantly.
+
+## Signature pieces
+
+- [Terminal](/components/cathode-terminal): a typewriter session with a command field and a screen-reader-friendly log.
+- [Readout](/components/cathode-readout): instrument cells and status lamps.
+- [Console](/blocks/cathode-console): a working ship console that responds to commands.
+
+## What it leaves out
+
+Cathode draws on a period of hardware and film design, not on any single film. It uses no company names, ship names, crew characters or interface screens from existing films, and its sample data is invented.

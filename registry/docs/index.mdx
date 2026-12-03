@@ -1,14 +1,48 @@
 ---
 title: Introduction
-description: Publish installable registry items with public docs from the same workspace.
+description: Four complete design systems for shadcn, one shared component API.
 order: 0
+group: Get started
 ---
 
-This registry publishes copy-and-paste components, blocks, hooks, files, themes, styles, fonts, bases, and universal items that can be installed with the shadcn CLI.
+Lore is a shadcn registry of four complete design systems. Each one draws on a kind of world people love and is built from its own tokens, type, shapes and motion. None of them is a recolour of another.
 
-Use the docs in this section to set up the registry, customize the site, and publish your own items.
+| Theme                      | World                        | Feels like                                                              |
+| -------------------------- | ---------------------------- | ----------------------------------------------------------------------- |
+| [Halftone](/docs/halftone) | Golden-age comic print       | Ink lines, dot screens, misregistered colour plates, hand lettering     |
+| [Getaway](/docs/getaway)   | Neon open-world crime caper  | Dusk-lit glass HUDs, condensed poster type, siren lights, keycaps       |
+| [Cathode](/docs/cathode)   | Retro-futurist ship terminal | One phosphor ink, scanlines, inverse video, ASCII brackets              |
+| [Grimoire](/docs/grimoire) | Illuminated fantasy RPG      | Vellum, gilt double rules, Roman capitals, rarity tiers, quest journals |
 
-<Callout title="Authoring model">
-  Registry docs live in `registry/docs`. Installable source lives in `registry/items`. You can
-  update any of these files freely (or completely delete them!)
+## Same API, four worlds
+
+Every theme ships the same ten core components with the same props, so you can swap worlds by swapping an import:
+
+```tsx
+import { HalftoneButton } from "@/components/ui/halftone/button";
+import { CathodeButton } from "@/components/ui/cathode/button";
+
+<HalftoneButton variant="secondary" size="lg">Continue</HalftoneButton>
+<CathodeButton variant="secondary" size="lg">Continue</CathodeButton>
+```
+
+The core set is Button, Badge, Card, Field, Switch, Checkbox, Progress, Tabs, Dialog and Alert. Each theme adds signature pieces only it would have, such as speech balloons, a cash counter, a typewriter terminal or an inventory grid. Blocks then compose those pieces into a full screen.
+
+## What you get with every item
+
+- **Typed React components** on [Base UI](https://base-ui.com) primitives wherever behaviour matters: focus management, keyboard support and ARIA come from the primitive.
+- **Light and dark** for every theme. The light modes are designed rather than inverted: a newsprint page, a daylight city, a fan-fold printout and a sheet of vellum.
+- **Accessible by default**: visible focus rings, WCAG AA contrast that the test suite checks for every theme and mode, states that never rely on colour alone, and motion that switches off under `prefers-reduced-motion`.
+- **Open fonts only**: every typeface is OFL-licensed and installs from npm with the theme.
+
+<Callout title="Original by design">
+  The themes are inspired by genres, not copied from products. No item ships a trademarked name,
+  logo, character, artwork or proprietary font. Each theme page lists what it borrows from its genre
+  and what it deliberately leaves out.
 </Callout>
+
+## Where to go next
+
+- [Installation](/docs/installation): add a theme and your first component to a project.
+- [Theming](/docs/theming): how tokens are named, and how to change them.
+- The theme pages, which describe each world's design language.

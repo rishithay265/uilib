@@ -1,0 +1,58 @@
+---
+title: Halftone
+description: Golden-age comic print. Ink lines, dot screens and colour plates that never quite line up.
+order: 5
+group: Themes
+---
+
+Halftone takes its language from cheap four-colour comic printing: ink-drawn panels, Ben-Day dot screens, flat process colours and hand lettering. The charm of that printing came from its limits: a few plates, a coarse screen and registration that drifted. Halftone treats those limits as its rules.
+
+```sh
+npx shadcn@latest add @lore/halftone-kit
+```
+
+## Principles
+
+1. **Ink first.** Every surface is outlined with a heavy ink line (`border-3`). Nothing floats without a contour.
+2. **Shadows are printed, not lit.** Depth is a hard offset filled with a dot screen (`halftone-drop`), never a blur.
+3. **Few plates.** Colour comes from process inks: red, blue and yellow over paper, with cyan and magenta kept for misregistration.
+4. **Lettered, not typeset.** Labels and captions are uppercase hand lettering. The display face is reserved for titles and sound effects.
+5. **Things react.** Buttons tilt when you hover and press down into their shadow when clicked, like panels on a page.
+
+## Colour
+
+Newsprint in light mode, a night-time splash page in dark mode. Body text keeps AA contrast on paper and on every process colour.
+
+<Swatches
+  theme="halftone"
+  tokens="bg, surface, fg, line, accent, accent-2, yellow, caption, cyan, magenta, danger, success"
+/>
+
+## Type
+
+| Role               | Typeface                | Why                                                                                                                                    |
+| ------------------ | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Display            | **Bangers** (OFL)       | Condensed, slanted capitals in the spirit of cover logos and sound effects                                                             |
+| Body and lettering | **Shantell Sans** (OFL) | A handwriting-based face with `INFM` (informality) and `BNCE` (bounce) axes, used through `halftone-lettering` to get a lettering feel |
+
+## Shape and surface
+
+- Corners are slightly irregular (`7px 3px 8px 2px`), as if cut by hand.
+- `halftone-dots` lays a 45° dot screen; set `--halftone-dot-pitch` and `--halftone-dot-color` to change it.
+- `halftone-misprint` offsets cyan and magenta plates behind display text.
+- `halftone-speedlines` draws radial action lines for emphasis panels.
+
+## Motion
+
+Short and springy: a pop-in for dialogs and bursts, a jolt for alerts, and tilts on hover. All of it stops under reduced motion.
+
+## Signature pieces
+
+- [Balloon](/components/halftone-balloon): speech, thought, shout and whisper balloons with real tails.
+- [Burst](/components/halftone-burst): a sound-effect starburst.
+- [Panel](/components/halftone-panel): a six-column comic page grid with caption boxes.
+- [Hero](/blocks/halftone-hero): a landing hero laid out as a comic cover.
+
+## What it leaves out
+
+Halftone borrows the general print process, which belongs to no one. It uses no publisher marks, no costumed characters, no cover trade dress and none of the commercial comic-lettering fonts.

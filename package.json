@@ -1,7 +1,7 @@
 {
-  "name": "underscore-cn",
+  "name": "lore-registry",
   "private": true,
-  "description": "A TanStack Start template for publishing a shadcn-compatible registry.",
+  "description": "Four complete design systems for shadcn on one shared component API.",
   "keywords": [
     "registry",
     "shadcn",

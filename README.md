@@ -1,60 +1,45 @@
-# \_cn
+# Lore
 
-<p align="center"><a href="https://underscore-cn.vercel.app"><img width="2776" height="1596" alt="underscorecn" src="https://github.com/user-attachments/assets/04bbb481-9ca8-49c3-bc83-b7d9a72e4b61" /></a></p>
+A shadcn registry of four complete design systems, each inspired by a kind of world people love
+to play in and read about. Every world ships the same component API, so switching worlds means
+switching an import prefix, not rewriting a screen.
 
-An intentionally minimal [TanStack Start](https://tanstack.com/start/latest) + [Vite+](https://viteplus.dev/) starter template for publishing a [shadcn-compatible registry](https://ui.shadcn.com/docs/registry) without writing the documentation site and registry plumbing from scratch.
+| World        | Inspired by                                   | Signature pieces                              |
+| ------------ | --------------------------------------------- | --------------------------------------------- |
+| **Halftone** | Golden-age comic books: ink, Ben-Day dots     | Word balloon, impact burst, panel grid        |
+| **Getaway**  | Open-world crime games: neon dusk, HUD chrome | Heat meter, cash counter, minimap, mission banner |
+| **Cathode**  | Retro-future terminals: phosphor and printout | Terminal, lamp readouts                       |
+| **Grimoire** | Fantasy RPGs: vellum, gilt, rarity tiers      | Inventory, quest log, ornaments               |
 
-The scaffold contains a typed registry authoring layer, authored docs, live preview pages, syntax-highlighted source snippets, schema validation, package-manager install commands, and TanStack Start server routes. [See a demo here.](https://ui.jarv.is)
-
-> [!TIP]
-> `_cn` is pronounced "underscore-cn".
-
-## Quick Start
-
-You can either [create a new repository](https://github.com/new?template_name=_cn&template_owner=jakejarvis) based on this template directly in your GitHub account/organization, or use a tool like [`degit`](https://github.com/Rich-Harris/degit) to scaffold a fresh repo locally with the latest \_cn code.
+Each world has light and dark modes, open-licence fonts, tokens namespaced to the world
+(`--grimoire-gold`, `bg-cathode-surface`), shared core components (Button, Badge, Card, Field,
+Switch, Checkbox, Progress, Tabs, Dialog, Alert), signature pieces, a full-page block and a kit
+item that installs everything at once. Everything is original: no franchise names, logos,
+characters, artwork or proprietary fonts.
 
 ```bash
-npx degit jakejarvis/_cn
-
-# or use the "Use this template" button and then clone:
-git clone https://github.com/your-username/my-cn.git
+npx shadcn@latest add @lore/grimoire-kit
 ```
 
-Once cloned, ensure you have [Vite+](https://viteplus.dev/guide/) (`vp`) installed on your system; this will ensure all other requirements are taken care of for you.
+Add the `@lore` registry to `components.json` first; see `registry/docs/installation.mdx`.
+
+## Develop
 
 ```bash
-# Install Vite+
-curl -fsSL https://vite.plus | bash
-
-# Setup and start local server
 vp install
-vp dev
+vp dev                       # docs site with live previews
+vp check                     # format, lint, typecheck
+vp test run                  # unit tests, including WCAG contrast gates for every theme
+bun --bun ./scripts/doctor.ts
+vp build
 ```
 
-Open the localhost URL from the Vite+ output and browse the starter docs, component, block, and utility pages. A good place to start customizing is the [`config.ts`](registry/config.ts) file.
+Theme tokens live in `registry/items/themes/<world>-theme/_registry.mdx`; components, signature
+pieces, blocks and kits live under `registry/items/**`. The design language for each world is
+documented in `registry/docs/<world>.mdx`.
 
-## Agent Skill
-
-This repository includes an installable Agent Skill for authoring `_cn` registry items. Install it into your harness from the upstream template using the [Skills CLI](https://skills.sh/):
-
-```bash
-npx skills add jakejarvis/_cn --skill shadcn-registry
-```
-
-After installing the skill, ask your agent for registry authoring work directly:
-
-- "add a button component to the registry"
-- "adapt this modal from my app to make it reusable via this shadcn registry"
-- "add a reusable hook to the registry"
-- "turn this dashboard section into a registry block"
-
-## Deploy
-
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fjakejarvis%2F_cn&project-name=my-registry&repository-name=my-registry&demo-title=_cn%20Registry&demo-url=https%3A%2F%2Funderscore-cn.vercel.app)
-
-Above is a one-click button to fork the template and deploy it to Vercel as a platform-agnostic [Nitro server](https://nitro.build/).
-
-You can just as easily use any other platform (Cloudflare Workers, Netlify, etc.) by following the [TanStack Start docs](https://tanstack.com/start/latest/docs/framework/react/guide/hosting#deployment) to make a few adjustments to your `vite.config.ts` file (agents are usually pretty good at this too).
+Built on the [\_cn](https://github.com/jakejarvis/_cn) registry template (TanStack Start + Vite+).
+The template's authoring reference follows.
 
 ## Usage
 

@@ -1,0 +1,60 @@
+---
+title: Getaway
+description: A neon open-world crime caper. Dusk-lit glass HUDs, poster type and siren lights.
+order: 6
+group: Themes
+---
+
+Getaway is the interface of a sun-soaked crime caper: the heads-up display you read while driving at dusk. Its references are the open-world action genre in general, together with 1980s sunset palettes and condensed movie-poster type.
+
+```sh
+npx shadcn@latest add @lore/getaway-kit
+```
+
+## Principles
+
+1. **Glass over a scene.** HUD surfaces are blurred, translucent glass (`getaway-glass`) so they stay legible over any image.
+2. **Read at speed.** Everything that matters is in condensed caps with wide tracking, set large and high in contrast.
+3. **Inputs are physical.** Actions show their key or button as a keycap (`hint` on buttons, `GetawayKey` in prompts).
+4. **Colour means something.** Pink is action, cyan is information, green is money, gold is the objective, and red and blue are the police.
+5. **Hard edges.** Parallelogram badges, slanted slats and square corners. Nothing is rounded except the radar.
+
+## Colour
+
+A daylight city in light mode and neon dusk in dark mode. The sunset gradient (`--getaway-sunset`) is used for rules and banners, never behind small text.
+
+<Swatches
+  theme="getaway"
+  tokens="bg, surface, fg, line-strong, accent, accent-2, cash, gold, siren-red, siren-blue, health, armor"
+/>
+
+## Type
+
+| Role           | Typeface                        | Why                                                            |
+| -------------- | ------------------------------- | -------------------------------------------------------------- |
+| Display        | **Anton** (OFL)                 | A heavy condensed grotesque with the punch of a poster title   |
+| Body and UI    | **Barlow Semi Condensed** (OFL) | Narrow, highway-signage-inspired, very readable at small sizes |
+| Script accents | **Mr Dafoe** (OFL)              | A brush script for the sunset title cards on cards and banners |
+
+## Shape and surface
+
+- `getaway-caps` sets condensed, tracked capitals for labels.
+- `getaway-stroke` outlines display text for use over imagery.
+- Accent rules sit on the left of prompts and on primary buttons, like a highlighted menu row.
+
+## Motion
+
+Things slide in from the side, as menus do. Siren slats flash red and blue during a pursuit, the radar sweeps, and cash floats up when you earn it. Under reduced motion the sirens hold steady, the radar stops and counters jump to their final value.
+
+## Signature pieces
+
+- [Heat meter](/components/getaway-heat-meter): police attention as siren slats.
+- [Cash counter](/components/getaway-cash-counter): a rolling bankroll with an accessible live region.
+- [Job banner](/components/getaway-mission-banner): the result card after a job.
+- [Minimap](/components/getaway-minimap): a street radar with blips, plus health and armor.
+- [Prompt](/components/getaway-prompt): help cards with keycaps, and objective subtitles.
+- [HUD](/blocks/getaway-hud): all of it over a dusk skyline.
+
+## What it leaves out
+
+Getaway does not use any studio's title fonts, logos, city names, star-shaped wanted levels, or the stock "wasted" and "busted" screens. Attention is shown as siren slats, and results as job banners.

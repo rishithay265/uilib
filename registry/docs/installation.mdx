@@ -1,40 +1,74 @@
 ---
 title: Installation
-description: Install and run the registry template locally.
+description: Add a Lore theme and its components to a React project with the shadcn CLI.
 order: 1
+group: Get started
 ---
 
-After forking the template, install dependencies with [Vite+](https://viteplus.dev/guide/) and start the local docs app.
+Lore installs into any project that the shadcn CLI supports and that runs Tailwind CSS v4 and React 19.
+
+## 1. Set up shadcn
+
+If the project does not have a `components.json` yet, initialise shadcn first:
 
 ```sh
-vp install
-vp dev
+npx shadcn@latest init
 ```
 
-Open the local URL from Vite+ to preview your docs, registry catalog, and install pages.
+## 2. Add the registry
 
-## Customize the Registry
+Register the `@lore` namespace in `components.json` so items can be installed by name:
 
-Update `registry/config.ts` before publishing your fork. This file controls the public registry identity, namespace, description, homepage, repository URL, and generated install URLs.
+```json
+{
+  "registries": {
+    "@lore": "https://lore.example.com/r/{name}.json"
+  }
+}
+```
 
-## Add Registry Items
+## 3. Install a theme
 
-Scaffold new installable items under `registry/items/**` with the starter script.
+Install the theme first. It adds the theme's colour tokens for light and dark, its fonts, its keyframes and its utilities to your global CSS:
 
 ```sh
-bun --bun ./scripts/new.ts --type registry:ui --name example-card --description "A compact card component."
+npx shadcn@latest add @lore/grimoire-theme
 ```
 
-You can also run `bun --bun ./scripts/new.ts` for an interactive prompt. Use `--target` for `registry:page`, `registry:file`, custom alias installs such as `@ui/ai/prompt-input.tsx`, or targeted `registry:item` files.
+Every component lists its theme as a dependency, so installing a component also installs the theme. Installing the theme on its own is useful when you only want the tokens.
 
-The scaffold creates the item source, `_registry.mdx` metadata and usage docs, and an optional `_preview.tsx` preview. Public documentation pages live directly in `registry/docs/`.
-
-## Verify Changes
-
-Run the registry doctor after item changes, check the files you touched, and build before publishing.
+## 4. Add components
 
 ```sh
-bun --bun ./scripts/doctor.ts
-vp check --fix <touched-file>
-vp build
+npx shadcn@latest add @lore/grimoire-button @lore/grimoire-card
 ```
+
+Components land in a folder per theme, so several themes can live side by side:
+
+```tsx
+import { GrimoireButton } from "@/components/ui/grimoire/button";
+import { GrimoireCard, GrimoireCardTitle } from "@/components/ui/grimoire/card";
+```
+
+To install a whole theme in one go, use its kit:
+
+```sh
+npx shadcn@latest add @lore/grimoire-kit
+```
+
+## Dark mode
+
+Lore follows the shadcn convention: dark values apply under a `.dark` class on an ancestor, usually `<html>`. Any theme switcher that toggles that class works, including `next-themes`.
+
+## Requirements
+
+|                  |                                                                                       |
+| ---------------- | ------------------------------------------------------------------------------------- |
+| React            | 19                                                                                    |
+| Tailwind CSS     | 4                                                                                     |
+| Runtime packages | `@base-ui/react`, `cn`, and each theme's `@fontsource` packages, all added by the CLI |
+
+<Callout title="Install URLs">
+  The URLs on this site are built from the registry's `homepage` setting. Until the registry is
+  deployed, they use the placeholder origin `https://lore.example.com`.
+</Callout>

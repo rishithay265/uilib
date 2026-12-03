@@ -1,0 +1,60 @@
+---
+title: Grimoire
+description: An illuminated fantasy RPG. Vellum, gilt double rules, Roman capitals and rarity tiers.
+order: 8
+group: Themes
+---
+
+Grimoire is a fantasy role-playing game's interface bound like an illuminated manuscript. Its references are book craft (vellum, rubrication, gilding, drop capitals) and the shared conventions of the RPG genre: inventories, quest journals, vitals and loot rarity.
+
+```sh
+npx shadcn@latest add @lore/grimoire-kit
+```
+
+## Principles
+
+1. **Bound, not floating.** Surfaces are leaves of vellum (`grimoire-parchment`) inside a gilt double rule (`grimoire-frame`), often with filigree corners.
+2. **Rubrication marks importance.** As in manuscripts, red is for initials, bookmarks and warnings, not for decoration.
+3. **Gold is earned.** Gilt is kept for frames, primary actions and rewards, so it keeps its value.
+4. **Carved capitals.** Headings and labels use inscriptional Roman capitals with generous tracking. Reading text is an old-style serif.
+5. **Rarity is a language.** Common, uncommon, rare, epic and legendary each have a colour, and the tier is always spelled out as well.
+
+## Colour
+
+Warm vellum in light mode and a candlelit crypt in dark mode. All five rarity colours meet AA contrast on the page surface in both modes.
+
+<Swatches
+  theme="grimoire"
+  tokens="bg, surface, fg, line, gold, accent, accent-2, rubric, health, mana, stamina"
+/>
+
+<Swatches theme="grimoire" tokens="common, uncommon, rare, epic, legendary" />
+
+## Type
+
+| Role    | Typeface              | Why                                                                        |
+| ------- | --------------------- | -------------------------------------------------------------------------- |
+| Display | **Cinzel** (OFL)      | Capitals modelled on classical Roman inscriptions                          |
+| Body    | **EB Garamond** (OFL) | A revival of Claude Garamond's old-style types, with true italics for lore |
+
+## Shape and surface
+
+- `grimoire-dropcap` sets a rubricated initial on the first paragraph.
+- `grimoire-gilt` fills a shape with a gold-leaf gradient.
+- `grimoire-engrave` gives headings a pressed-in look.
+- Buttons are bevelled plaques (`corner-shape: bevel`, falling back to rounded corners), and checkboxes are gem settings.
+
+## Motion
+
+Slow and ceremonial: missives unroll from the top, gilt buttons glow like embers on hover, and quest entries fold open. Under reduced motion dialogs fade in and the glow is static.
+
+## Signature pieces
+
+- [Ornament](/components/grimoire-ornament): gilt dividers and filigree corners.
+- [Inventory](/components/grimoire-inventory): a satchel of rarity slots with item cards.
+- [Quest log](/components/grimoire-quest-log): a journal of quests and objectives.
+- [Character sheet](/blocks/grimoire-character-sheet): vitals, attributes, satchel, journal and lore.
+
+## What it leaves out
+
+The five-tier rarity colours are a convention shared across the genre. Grimoire uses no game's logos, item art, class names, places or characters. Its names and places, such as Ashvale and the Salt Road, are invented.

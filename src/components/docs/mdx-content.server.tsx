@@ -116,6 +116,37 @@ export function DocsCallout({
   );
 }
 
+/**
+ * Colour chips for a theme's tokens, read live from its CSS variables so they follow the
+ * current light or dark mode. `tokens` is a comma-separated list of role names.
+ */
+export function DocsSwatches({ theme, tokens }: { theme: string; tokens: string }) {
+  const names = tokens
+    .split(",")
+    .map((token) => token.trim())
+    .filter(Boolean);
+
+  return (
+    <div className="not-prose my-6 grid grid-cols-[repeat(auto-fill,minmax(7.5rem,1fr))] gap-3">
+      {names.map((name) => (
+        <div key={name} className="overflow-hidden rounded-lg border bg-card text-xs">
+          <div
+            className="h-14 border-b"
+            style={{ background: `var(--${theme}-${name})` }}
+            aria-hidden="true"
+          />
+          <div className="px-2.5 py-2">
+            <div className="font-medium text-foreground">{name}</div>
+            <code className="text-[0.7rem] text-muted-foreground">
+              --{theme}-{name}
+            </code>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 type CodeElementProps = {
   className?: string;
   children?: React.ReactNode;

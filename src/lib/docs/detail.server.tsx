@@ -1,5 +1,6 @@
 import {
   DocsCallout,
+  DocsSwatches,
   renderMdxContentModule,
   type MdxContentModule,
   type RenderedMdxContent,
@@ -18,6 +19,7 @@ const docsContentModules = import.meta.glob<MdxContentModule>("../../../registry
 const docsContentModulesByPath = normalizeGlobFiles(docsContentModules);
 const docsMdxComponents = {
   Callout: DocsCallout,
+  Swatches: DocsSwatches,
 } satisfies Record<DocsMdxComponentName, unknown>;
 
 export async function getDocsPageDetailData(data: DocsPageDetailInput) {

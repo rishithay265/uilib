@@ -1,7 +1,8 @@
 ---
-title: Registry
+title: Authoring items
 description: Scaffold and author installable registry items under registry/items.
-order: 2
+order: 10
+group: Contributing
 ---
 
 Registry items live under `registry/items/**` and can be installed by shadcn-compatible CLIs. Start new items with the scaffold command so the folder, `_registry.mdx`, source file, metadata, and generated registry JSON paths follow the template conventions.
@@ -19,6 +20,18 @@ bun --bun ./scripts/new.ts
 <Callout title="Requires Bun">
   [Make sure Bun is installed before running these scripts.](https://bun.com/)
 </Callout>
+
+## Lore Conventions
+
+New Lore items follow the same rules as the existing ones:
+
+- **Names and paths**: `<theme>-<component>`, installed to `@ui/<theme>/<component>.tsx` with `--target`. Blocks install to `@components/<theme>/<block>.tsx`.
+- **Dependencies**: list `<theme>-theme` in `localRegistryDependencies` and `cn` in `dependencies`. Add `@base-ui/react` when the item uses a Base UI primitive.
+- **Tokens only**: style with the theme's namespaced tokens (`bg-halftone-surface`, `text-cathode-fg`), never raw colours, so overrides and dark mode keep working.
+- **Shared API**: a theme's version of a core component takes the same props as the other themes' versions. Theme-only props, such as Getaway's `hint` keycap, are additions and never renames.
+- **Motion**: wrap animation in `motion-safe:` and mark animated elements with `data-<theme>-motion`.
+- **Contrast**: new colour tokens need a pair in `src/lib/registry/theme-contrast.test.ts`.
+- **Originality**: no franchise names, logos, characters, artwork or proprietary fonts in source, previews or docs.
 
 ## Item Types
 

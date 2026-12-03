@@ -22,7 +22,11 @@ function CathodeCardHeader({ className, ...props }: React.ComponentProps<"div">)
   return (
     <div
       data-slot="cathode-card-header"
-      className={cn("flex flex-col gap-1 px-4", className)}
+      className={cn(
+        // Static so the title anchors to the card's top rule, not to the header.
+        "!static flex flex-col gap-1 px-4 [&>*]:relative [&>*]:z-[2]",
+        className,
+      )}
       {...props}
     />
   );
